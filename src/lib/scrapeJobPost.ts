@@ -8,10 +8,10 @@ export interface JobData {
   description: string;
 }
 
-export async function scrapeLinkedInJob(url: string): Promise<JobData> {
+export async function scrapeLinkedInJob(jobUrl: string): Promise<JobData> {
   const browser = await puppeteer.launch({ headless: true });
   const page = await browser.newPage();
-  await page.goto(url, { waitUntil: "networkidle2" });
+  await page.goto(jobUrl, { waitUntil: "networkidle2" });
 
   // Extract job data
   const job = await page.evaluate(() => {

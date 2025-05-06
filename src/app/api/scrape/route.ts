@@ -1,16 +1,16 @@
 // app/api/scrape/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { scrapeLinkedInJob } from "@/lib/scrapeJob";
+import { scrapeLinkedInJob } from "@/lib/scrapeJobPost";
 
 export async function POST(req: NextRequest) {
-  const { url } = await req.json();
+  const { jobUrl } = await req.json();
 
-  if (!url) {
+  if (!jobUrl) {
     return NextResponse.json({ error: "Missing job URL" }, { status: 400 });
   }
 
   try {
-    const job = await scrapeLinkedInJob(url);
+    const job = await scrapeLinkedInJob(jobUrl);
 
     // Format as plain text
     const txtContent = `
