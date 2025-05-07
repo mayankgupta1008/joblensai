@@ -19,7 +19,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "CV Tweaker Pro",
-  description: "Optimize your resume for job applications",
+  description: "Optimize your CV for job applications",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <ThemeProvider
             attribute="class"
@@ -40,7 +40,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <NavBar />
-            <main className="container mx-auto px-4 py-8">{children}</main>
+            <main className="container py-6">{children}</main>
             <Toaster />
           </ThemeProvider>
         </body>
