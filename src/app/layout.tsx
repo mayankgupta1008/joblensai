@@ -20,6 +20,9 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "CV Tweaker Pro",
   description: "Optimize your CV for job applications",
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({

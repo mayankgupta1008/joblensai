@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, FileText, User } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 import {
   SignedIn,
   SignedOut,
@@ -13,6 +13,8 @@ import {
 } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import ModeToggle from "@/components/ModeToggle";
+import Image from "next/image";
+const logo = "/icon.png";
 
 function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -23,7 +25,7 @@ function NavBar() {
   };
 
   const navigation = [
-    { name: "Dashboard", href: "/user/dashboard", icon: FileText },
+    { name: "Dashboard", href: "/user/dashboard", icon: "/icon.png" },
     // Add more navigation items as needed
   ];
 
@@ -37,7 +39,7 @@ function NavBar() {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
-            <FileText className="h-6 w-6" />
+            <Image src={logo} alt="CV Tweaker Pro" width={32} height={32} />
             <span className="hidden font-bold sm:inline-block">
               CV Tweaker Pro
             </span>
@@ -48,7 +50,6 @@ function NavBar() {
         <nav className="hidden md:flex items-center gap-6">
           <SignedIn>
             {navigation.map((item) => {
-              const Icon = item.icon;
               return (
                 <Link
                   key={item.name}
@@ -59,7 +60,7 @@ function NavBar() {
                       : "text-foreground/60"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Image src={item.icon} alt={item.name} className="h-4 w-4" />
                   {item.name}
                 </Link>
               );
@@ -118,7 +119,6 @@ function NavBar() {
           <nav className="flex flex-col space-y-4">
             <SignedIn>
               {navigation.map((item) => {
-                const Icon = item.icon;
                 return (
                   <Link
                     key={item.name}
@@ -130,7 +130,11 @@ function NavBar() {
                     }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Image
+                      src={item.icon}
+                      alt={item.name}
+                      className="h-4 w-4"
+                    />
                     {item.name}
                   </Link>
                 );
