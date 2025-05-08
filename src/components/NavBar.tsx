@@ -1,131 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { Menu, X, User, Settings } from "lucide-react";
-import {
-  SignedIn,
-  SignedOut,
-  UserButton,
-  SignInButton,
-  SignUpButton,
-} from "@clerk/nextjs";
-import { Button } from "@/components/ui/button";
-import ModeToggle from "@/components/ModeToggle";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-const logo = "/icon.png";
+import DesktopNavbar from "./Navbar/DesktopNavbar";
+import MobileNavbar from "./Navbar/MobileNavbar";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 function NavBar() {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-  const router = useRouter();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/20 dark:border-white/30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4 md:px-6 mx-auto max-w-7xl">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src={logo} alt="CV Tweaker Pro" width={32} height={32} />
-            <span className="font-bold sm:inline-block">CV Tweaker Pro</span>
-          </Link>
-        </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <SignedIn>{/* No navigation items */}</SignedIn>
-        </nav>
-
-        {/* Right side actions */}
-        <div className="flex items-center gap-4">
-          <ModeToggle />
-
-          <SignedIn>
-            <Button
-              variant="outline"
-              size="icon"
-              className="border-black/20 dark:border-white/30"
-              aria-label="Settings"
-              onClick={() => router.push("/user/settings")}
-            >
-              <Settings className="h-5 w-5" />
-            </Button>
-            <UserButton
-              afterSignOutUrl="/"
-              appearance={{
-                elements: {
-                  userButtonAvatarBox: "h-8 w-8",
-                },
-              }}
-            />
-          </SignedIn>
-
-          <SignedOut>
-            <div className="hidden md:flex gap-2">
-              <SignInButton mode="modal">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-black/20 dark:border-white/30"
-                >
-                  Sign in
-                </Button>
-              </SignInButton>
-              <SignUpButton mode="modal">
-                <Button size="sm">Sign up</Button>
-              </SignUpButton>
-            </div>
-          </SignedOut>
-
-          {/* Mobile menu button */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="md:hidden"
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </Button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="container md:hidden pb-4">
-          <nav className="flex flex-col space-y-4">
-            <SignedIn>{/* No navigation items */}</SignedIn>
-
-            <SignedOut>
-              <div className="flex flex-col gap-2 pt-2">
-                <SignInButton mode="modal">
-                  <Button variant="outline" className="w-full justify-start">
-                    <User className="mr-2 h-4 w-4" />
-                    Sign in
-                  </Button>
-                </SignInButton>
-
-                <SignUpButton mode="modal">
-                  <Button className="w-full justify-start">
-                    <User className="mr-2 h-4 w-4" />
-                    Sign up
-                  </Button>
-                </SignUpButton>
-              </div>
-            </SignedOut>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
+  return isDesktop ? <DesktopNavbar /> : <MobileNavbar />;
 }
 
 export default NavBar;
