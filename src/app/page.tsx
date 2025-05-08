@@ -88,25 +88,27 @@ function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="mx-auto max-w-5xl rounded-xl border bg-card p-8 text-center px-4 md:px-0">
-        <h2 className="text-2xl font-bold sm:text-3xl relative">
-          Ready to land your dream job?
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground relative">
-          Join thousands of job seekers who have improved their CVs with our
-          tools.
-        </p>
-        <div className="mt-8 relative">
-          <SignedOut>
-            <SignUpButton mode="modal">
-              <Button size="lg">Create Free Account</Button>
-            </SignUpButton>
-          </SignedOut>
-          <SignedIn>
-            <Link href="/user/dashboard">
-              <Button size="lg">Go to Dashboard</Button>
-            </Link>
-          </SignedIn>
+      <section className="mx-auto max-w-5xl px-4 md:px-6">
+        <div className="rounded-xl border bg-card p-6">
+          <h2 className="text-2xl font-bold sm:text-3xl text-center">
+            Ready to land your dream job?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground text-center">
+            Join thousands of job seekers who have improved their CVs with our
+            tools.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <SignedOut>
+              <SignUpButton mode="modal">
+                <Button size="lg">Create Free Account</Button>
+              </SignUpButton>
+            </SignedOut>
+            <SignedIn>
+              <Link href="/user/dashboard">
+                <Button size="lg">Go to Dashboard</Button>
+              </Link>
+            </SignedIn>
+          </div>
         </div>
       </section>
     </div>
