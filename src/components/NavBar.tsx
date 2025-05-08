@@ -34,20 +34,18 @@ function NavBar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-white bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between px-4 md:px-6 mx-auto max-w-7xl">
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
             <Image src={logo} alt="CV Tweaker Pro" width={32} height={32} />
-            <span className="hidden font-bold sm:inline-block">
-              CV Tweaker Pro
-            </span>
+            <span className="font-bold sm:inline-block">CV Tweaker Pro</span>
           </Link>
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-8">
           <SignedIn>
             {navigation.map((item) => {
               return (
@@ -69,7 +67,7 @@ function NavBar() {
         </nav>
 
         {/* Right side actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           <ModeToggle />
 
           <SignedIn>

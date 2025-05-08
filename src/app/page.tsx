@@ -8,8 +8,8 @@ function HomePage() {
   return (
     <div className="space-y-16 py-8">
       {/* Hero Section */}
-      <section className="mx-auto max-w-5xl py-12 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+      <section className="mx-auto max-w-5xl py-12 text-center px-4 md:px-0">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl relative">
           Optimize Your CV for <span className="text-primary">Job Success</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
@@ -40,7 +40,7 @@ function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="mx-auto max-w-5xl">
+      <section className="mx-auto max-w-5xl px-4 md:px-0">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold">Why Choose CV Tweaker Pro?</h2>
           <p className="mt-4 text-muted-foreground">
@@ -48,7 +48,7 @@ function HomePage() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-3 relative">
           {/* Feature 1 */}
           <div className="rounded-xl border bg-card p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
@@ -88,15 +88,15 @@ function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="mx-auto max-w-5xl rounded-xl border bg-card p-8 text-center">
-        <h2 className="text-2xl font-bold sm:text-3xl">
+      <section className="mx-auto max-w-5xl rounded-xl border bg-card p-8 text-center px-4 md:px-0">
+        <h2 className="text-2xl font-bold sm:text-3xl relative">
           Ready to land your dream job?
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground relative">
           Join thousands of job seekers who have improved their CVs with our
           tools.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 relative">
           <SignedOut>
             <SignUpButton mode="modal">
               <Button size="lg">Create Free Account</Button>

@@ -5,7 +5,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
 import NavBar from "@/components/NavBar";
 import { ThemeProvider } from "@/components/ThemeProvider";
-
+import Footer from "@/components/Footer";
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
@@ -43,8 +43,9 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <NavBar />
-            <main className="container py-6">{children}</main>
+            <main className="container py-6 mx-auto max-w-7xl">{children}</main>
             <Toaster />
+            <Footer />
           </ThemeProvider>
         </body>
       </html>
