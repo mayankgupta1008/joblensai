@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Menu, X, User } from "lucide-react";
+import { Menu, X, User, Settings } from "lucide-react";
 import {
   SignedIn,
   SignedOut,
@@ -13,10 +13,13 @@ import {
 import { Button } from "@/components/ui/button";
 import ModeToggle from "@/components/ModeToggle";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 const logo = "/icon.png";
 
 function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const router = useRouter();
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -42,6 +45,15 @@ function NavBar() {
           <ModeToggle />
 
           <SignedIn>
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-black/20 dark:border-white/30"
+              aria-label="Settings"
+              onClick={() => router.push("/user/settings")}
+            >
+              <Settings className="h-5 w-5" />
+            </Button>
             <UserButton
               afterSignOutUrl="/"
               appearance={{

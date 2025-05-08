@@ -4,6 +4,7 @@ import {
   Link as LinkIcon,
   Building2,
   ChevronRight,
+  Wand2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -22,7 +23,7 @@ function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-3">
         {/* Step 1: Job Posting */}
-        <div className="group relative rounded-lg border p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div className="group relative rounded-lg border border-black/20 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-white/30">
           <div className="flex items-start justify-between">
             <div className="space-y-2">
               <h3 className="font-semibold">1. Job Posting</h3>
@@ -35,16 +36,16 @@ function DashboardPage() {
             </div>
           </div>
           <div className="mt-4">
-            <Link href="/user/job-posting">
-              <Button className="w-full justify-between">
-                Add Job URL <ChevronRight className="h-4 w-4" />
-              </Button>
-            </Link>
+            <input
+              type="url"
+              placeholder="LinkedIn Job Post URL"
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            />
           </div>
         </div>
 
         {/* Step 2: Company Profile */}
-        <div className="group relative rounded-lg border p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div className="group relative rounded-lg border border-black/20 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-white/30">
           <div className="flex items-start justify-between">
             <div className="space-y-2">
               <h3 className="font-semibold">2. Company Profile</h3>
@@ -58,16 +59,16 @@ function DashboardPage() {
             </div>
           </div>
           <div className="mt-4">
-            <Link href="/user/company-profile">
-              <Button className="w-full justify-between">
-                Add Company Info <ChevronRight className="h-4 w-4" />
-              </Button>
-            </Link>
+            <input
+              type="url"
+              placeholder="Company LinkedIn About Page URL"
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            />
           </div>
         </div>
 
         {/* Step 3: CV Upload */}
-        <div className="group relative rounded-lg border p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div className="group relative rounded-lg border border-black/20 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-white/30">
           <div className="flex items-start justify-between">
             <div className="space-y-2">
               <h3 className="font-semibold">3. Upload Your CV</h3>
@@ -89,17 +90,12 @@ function DashboardPage() {
         </div>
       </div>
 
-      {/* Progress Section */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Optimization Progress</h2>
-        </div>
-        <div className="rounded-lg border">
-          <div className="p-4 text-center text-muted-foreground">
-            Complete all three steps to get AI-powered CV optimization
-            suggestions.
-          </div>
-        </div>
+      {/* Magic Button Section */}
+      <div className="flex justify-center">
+        <Button size="lg" className="gap-2">
+          <Wand2 className="h-5 w-5" />
+          Do The Magic
+        </Button>
       </div>
     </div>
   );
