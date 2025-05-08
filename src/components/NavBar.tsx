@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X, User } from "lucide-react";
 import {
   SignedIn,
@@ -18,19 +17,8 @@ const logo = "/icon.png";
 
 function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-  const pathname = usePathname();
-
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
-  };
-
-  const navigation = [
-    { name: "Dashboard", href: "/user/dashboard", icon: "/icon.png" },
-    // Add more navigation items as needed
-  ];
-
-  const isActive = (path: string) => {
-    return pathname === path;
   };
 
   return (
@@ -46,34 +34,11 @@ function NavBar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          <SignedIn>
-            {navigation.map((item) => {
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`flex items-center gap-1 text-sm transition-colors hover:text-foreground/80 ${
-                    isActive(item.href)
-                      ? "text-foreground font-medium"
-                      : "text-foreground/60"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              );
-            })}
-          </SignedIn>
+          <SignedIn>{/* No navigation items */}</SignedIn>
         </nav>
 
         {/* Right side actions */}
         <div className="flex items-center gap-4">
-          <SignedIn>
-            <Link href="/user/dashboard">
-              <Button variant="outline" size="sm">
-                Dashboard
-              </Button>
-            </Link>
-          </SignedIn>
           <ModeToggle />
 
           <SignedIn>
@@ -125,29 +90,7 @@ function NavBar() {
       {isMenuOpen && (
         <div className="container md:hidden pb-4">
           <nav className="flex flex-col space-y-4">
-            <SignedIn>
-              {navigation.map((item) => {
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className={`flex items-center gap-2 p-2 rounded-md ${
-                      isActive(item.href)
-                        ? "bg-accent text-accent-foreground"
-                        : "hover:bg-accent/50"
-                    }`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <Image
-                      src={item.icon}
-                      alt={item.name}
-                      className="h-4 w-4"
-                    />
-                    {item.name}
-                  </Link>
-                );
-              })}
-            </SignedIn>
+            <SignedIn>{/* No navigation items */}</SignedIn>
 
             <SignedOut>
               <div className="flex flex-col gap-2 pt-2">
