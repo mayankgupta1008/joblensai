@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Twitter } from "lucide-react";
 
 function Footer() {
   return (
@@ -103,29 +102,9 @@ function Footer() {
       </div>
       {/* Full-width border */}
       <div className="w-full border-t border-black/20 dark:border-white/40" />
-      {/* Social Links and Copyright */}
+      {/* Copyright */}
       <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="flex space-x-4">
-            <Link
-              href="https://twitter.com"
-              className="text-muted-foreground hover:text-primary"
-            >
-              <Twitter className="h-5 w-5" />
-            </Link>
-            <Link
-              href="https://linkedin.com"
-              className="text-muted-foreground hover:text-primary"
-            >
-              <Linkedin className="h-5 w-5" />
-            </Link>
-            <Link
-              href="https://github.com"
-              className="text-muted-foreground hover:text-primary"
-            >
-              <Github className="h-5 w-5" />
-            </Link>
-          </div>
+        <div className="flex justify-center">
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} CV Tweaker Pro. All rights reserved.
           </p>
