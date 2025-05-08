@@ -9,7 +9,7 @@ function DashboardPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Optimize your CV for job applications using our tools
+          Optimize your CV for job applications using our tool
         </p>
       </div>
 

@@ -34,7 +34,7 @@ function NavBar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-white bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-black/20 dark:border-white/30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4 md:px-6 mx-auto max-w-7xl">
         {/* Logo */}
         <div className="flex items-center gap-2">
@@ -58,7 +58,6 @@ function NavBar() {
                       : "text-foreground/60"
                   }`}
                 >
-                  <Image src={item.icon} alt={item.name} className="h-4 w-4" />
                   {item.name}
                 </Link>
               );
@@ -68,6 +67,13 @@ function NavBar() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-4">
+          <SignedIn>
+            <Link href="/user/dashboard">
+              <Button variant="outline" size="sm">
+                Dashboard
+              </Button>
+            </Link>
+          </SignedIn>
           <ModeToggle />
 
           <SignedIn>
@@ -84,7 +90,11 @@ function NavBar() {
           <SignedOut>
             <div className="hidden md:flex gap-2">
               <SignInButton mode="modal">
-                <Button variant="outline" size="sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-black/20 dark:border-white/30"
+                >
                   Sign in
                 </Button>
               </SignInButton>

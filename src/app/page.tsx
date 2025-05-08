@@ -14,7 +14,8 @@ function HomePage() {
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
           CV Tweaker Pro helps you tailor your resume to specific job
-          descriptions, increasing your chances of getting interviews.
+          requirements and company descriptions, increasing your chances of
+          getting interviews.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <SignedIn>
@@ -31,7 +32,11 @@ function HomePage() {
               </Button>
             </SignUpButton>
             <SignInButton mode="modal">
-              <Button variant="outline" size="lg">
+              <Button
+                variant="outline"
+                size="lg"
+                className="dark:border-white/30"
+              >
                 Sign In
               </Button>
             </SignInButton>
@@ -50,7 +55,7 @@ function HomePage() {
 
         <div className="grid gap-8 md:grid-cols-3 relative">
           {/* Feature 1 */}
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
               <FileText className="h-6 w-6 text-primary" />
             </div>
@@ -62,7 +67,7 @@ function HomePage() {
           </div>
 
           {/* Feature 2 */}
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
               <Check className="h-6 w-6 text-primary" />
             </div>
@@ -74,7 +79,7 @@ function HomePage() {
           </div>
 
           {/* Feature 3 */}
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
               <FileText className="h-6 w-6 text-primary" />
             </div>
@@ -89,7 +94,7 @@ function HomePage() {
 
       {/* CTA Section */}
       <section className="mx-auto max-w-5xl px-4 md:px-6">
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
           <h2 className="text-2xl font-bold sm:text-3xl text-center">
             Ready to land your dream job?
           </h2>
