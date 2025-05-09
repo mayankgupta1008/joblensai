@@ -2,12 +2,7 @@ import { SignedOut, SignInButton, SignedIn, SignUpButton } from "@clerk/nextjs";
 import Link from "next/link";
 import React from "react";
 import { Button } from "@/components/ui/button";
-import {
-  FileText,
-  Link as LinkIcon,
-  Building2,
-  ArrowRight,
-} from "lucide-react";
+import { FileText, Link as LinkIcon, Cpu, ArrowRight } from "lucide-react";
 
 function HomePage() {
   return (
@@ -19,7 +14,7 @@ function HomePage() {
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
           Get personalized CV optimization tips by analyzing your resume against
-          specific job requirements and company culture.
+          specific job requirements using advanced AI models.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <SignedIn>
@@ -61,24 +56,24 @@ function HomePage() {
           {/* Step 1 */}
           <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <LinkIcon className="h-6 w-6 text-primary" />
+              <Cpu className="h-6 w-6 text-primary" />
             </div>
-            <h3 className="text-xl font-semibold">1. Job Posting</h3>
+            <h3 className="text-xl font-semibold">1. Select AI Model</h3>
             <p className="mt-2 text-muted-foreground">
-              Paste the LinkedIn job posting URL to analyze the specific
-              requirements and qualifications.
+              Choose from various advanced AI models to power your CV
+              optimization process.
             </p>
           </div>
 
           {/* Step 2 */}
           <div className="rounded-xl border bg-card p-6 border-black/20 dark:border-white/30">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <Building2 className="h-6 w-6 text-primary" />
+              <LinkIcon className="h-6 w-6 text-primary" />
             </div>
-            <h3 className="text-xl font-semibold">2. Company Profile</h3>
+            <h3 className="text-xl font-semibold">2. Job Posting</h3>
             <p className="mt-2 text-muted-foreground">
-              Share the company&apos;s LinkedIn About page to understand their
-              culture and values.
+              Paste the LinkedIn job posting URL to analyze the specific
+              requirements and qualifications.
             </p>
           </div>
 
@@ -90,7 +85,7 @@ function HomePage() {
             <h3 className="text-xl font-semibold">3. Upload Your CV</h3>
             <p className="mt-2 text-muted-foreground">
               Upload your CV and get AI-powered suggestions to align it with the
-              job and company.
+              job requirements.
             </p>
           </div>
         </div>

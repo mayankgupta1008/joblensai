@@ -4,12 +4,11 @@ import React, { useState, useEffect } from "react";
 import {
   FileText,
   Link as LinkIcon,
-  Building2,
   ChevronRight,
   Wand2,
   Cpu,
   Check,
-  ChevronsUpDown,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -73,7 +72,7 @@ function DashboardPage() {
 
       {/* Steps Section */}
       <section className="mx-auto max-w-5xl px-4 md:px-0">
-        <div className="grid gap-6 md:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-3">
           {/* Model Selection Card */}
           <Card className="flex flex-col">
             <CardHeader className="flex-none">
@@ -101,7 +100,7 @@ function DashboardPage() {
                     {selectedModel
                       ? models.find((model) => model.id === selectedModel)?.id
                       : "Select a model..."}
-                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent
@@ -167,37 +166,12 @@ function DashboardPage() {
             </CardContent>
           </Card>
 
-          {/* Step 2: Company Profile */}
+          {/* Step 2: CV Upload */}
           <Card className="flex flex-col">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
-                  <CardTitle>2. Company Profile</CardTitle>
-                  <CardDescription>
-                    Share the company&apos;s LinkedIn About page for culture
-                    analysis
-                  </CardDescription>
-                </div>
-                <div className="rounded-full bg-primary/10 p-3 text-primary">
-                  <Building2 className="h-5 w-5" />
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="flex-grow flex items-end">
-              <input
-                type="url"
-                placeholder="Company LinkedIn About Page URL"
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              />
-            </CardContent>
-          </Card>
-
-          {/* Step 3: CV Upload */}
-          <Card className="flex flex-col">
-            <CardHeader className="flex-none">
-              <div className="flex items-start justify-between">
-                <div className="space-y-2">
-                  <CardTitle>3. Upload Your CV</CardTitle>
+                  <CardTitle>2. Upload Your CV</CardTitle>
                   <CardDescription>
                     Upload your CV for AI-powered optimization suggestions
                   </CardDescription>

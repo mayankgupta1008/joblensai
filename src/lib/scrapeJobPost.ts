@@ -1,4 +1,3 @@
-// lib/scrapeJob.ts
 import puppeteer from "puppeteer";
 
 export interface JobData {
@@ -27,6 +26,7 @@ export async function scrapeLinkedInJob(jobUrl: string): Promise<JobData> {
       document
         .querySelector(".show-more-less-html__markup")
         ?.textContent?.trim() || "";
+
     return { title, company, location, description };
   });
 
