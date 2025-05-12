@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import DesktopNavbar from "./Navbar/DesktopNavbar";
-import MobileNavbar from "./Navbar/MobileNavbar";
+import DesktopNavbar from "./DesktopNavbar";
+import MobileNavbar from "./MobileNavbar";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
-function NavBar() {
+function Navbar() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   return isDesktop ? <DesktopNavbar /> : <MobileNavbar />;
 }
 
-export default NavBar;
+export default Navbar;

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
-import NavBar from "@/components/NavBar";
+import Navbar from "@/components/Navbar/NavBar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Footer from "@/components/Footer";
 const geistSans = localFont({
@@ -42,7 +42,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <NavBar />
+            <Navbar />
             <main className="container py-6 mx-auto max-w-7xl">{children}</main>
             <Toaster />
             <Footer />
