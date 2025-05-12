@@ -12,12 +12,8 @@ export default clerkMiddleware(async (auth, req) => {
   const currentUrl = new URL(req.url);
 
   const isAccessingPublicUrl = currentUrl.pathname.startsWith("/auth");
-
-  const isAccessingProtectedUrl =
-    currentUrl.pathname === "/user" ||
-    currentUrl.pathname === "/user/dashboard";
-
-  const isAccessingProtectedApi = currentUrl.pathname.startsWith("/api/user");
+  const isAccessingProtectedUrl = currentUrl.pathname.startsWith("/user/");
+  const isAccessingProtectedApi = currentUrl.pathname.startsWith("/api/user/");
 
   if (userId && isAccessingPublicUrl && isPublicRoutes(req)) {
     return NextResponse.redirect(new URL("/user/dashboard", req.url));
