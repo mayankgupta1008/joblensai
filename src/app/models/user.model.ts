@@ -11,15 +11,17 @@ const userSchema = new Schema(
       type: String,
       required: true,
     },
-    name: {
+    fullName: {
       type: String,
       required: true,
     },
     resumeLink: {
       type: String,
+      required: false,
     },
     resumeText: {
       type: String,
+      required: false,
     },
   },
   {
