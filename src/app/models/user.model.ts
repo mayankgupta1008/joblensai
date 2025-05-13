@@ -19,6 +19,10 @@ const userSchema = new Schema(
       type: String,
       required: false,
     },
+    resumeFileKey: {
+      type: String,
+      required: false,
+    },
     resumeText: {
       type: String,
       required: false,

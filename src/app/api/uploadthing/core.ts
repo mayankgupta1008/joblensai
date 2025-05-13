@@ -21,15 +21,18 @@ export const ourFileRouter = {
     })
     .onUploadComplete(async ({ metadata, file }) => {
       try {
-        // Update user's resume in database
-        const response = await updateUserResume(metadata.userId, file.ufsUrl);
+        // Update user's resume in database with both URL and file key
+        const response = await updateUserResume(
+          metadata.userId,
+          file.ufsUrl,
+          file.key
+        );
         const data = await response.json();
 
         if (!data.success) {
           throw new Error(data.message || "Failed to update user's resume");
         }
 
-        // Return both the userId and the updated user data
         return {
           uploadedBy: metadata.userId,
           user: data.user,

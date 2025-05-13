@@ -5,6 +5,7 @@
 import { connectToDB } from "@/lib/db";
 import User from "@/app/models/user.model";
 import { NextResponse } from "next/server";
+import { UTApi } from "uploadthing/server";
 
 export async function createUser(user: {
   clerkId: string;
@@ -59,15 +60,42 @@ export async function deleteUser(clerkId: string) {
   }
 }
 
-export async function updateUserResume(clerkId: string, resumeUrl: string) {
+export async function updateUserResume(
+  clerkId: string,
+  resumeUrl: string,
+  fileKey: string
+) {
   try {
     await connectToDB();
+    const utapi = new UTApi();
 
-    // Find and update the user's resume link
+    // First get the current user to check for existing resume
+    const currentUser = await User.findOne({ clerkId });
+
+    if (currentUser?.resumeFileKey) {
+      try {
+        // Delete the old file using the stored file key
+        await utapi.deleteFiles(currentUser.resumeFileKey);
+      } catch (error) {
+        console.log("Error deleting old resume:", error);
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Failed to update the resume",
+          },
+          { status: 500 }
+        );
+      }
+    }
+
+    // Update with new resume URL and file key
     const updatedUser = await User.findOneAndUpdate(
       { clerkId },
-      { resumeLink: resumeUrl },
-      { new: true } // This option returns the updated document
+      {
+        resumeLink: resumeUrl,
+        resumeFileKey: fileKey,
+      },
+      { new: true }
     );
 
     if (!updatedUser) {
