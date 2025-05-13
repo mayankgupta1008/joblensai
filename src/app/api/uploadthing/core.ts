@@ -1,40 +1,45 @@
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 import { UploadThingError } from "uploadthing/server";
 import { auth } from "@clerk/nextjs/server";
+import { updateUserResume } from "@/actions/user.action";
 
 const f = createUploadthing();
 
-// FileRouter for your app, can contain multiple FileRoutes
 export const ourFileRouter = {
-  // Define as many FileRoutes as you like, each with a unique routeSlug
   pdfUploader: f({
     pdf: {
-      /**
-       * For full list of options and defaults, see the File Route API reference
-       * @see https://docs.uploadthing.com/file-routes#route-config
-       */
       maxFileSize: "4MB",
       maxFileCount: 1,
     },
   })
-    // Set permissions and file types for this FileRoute
     .middleware(async () => {
-      // Use Clerk's auth instead of fake auth
       const { userId } = await auth();
 
       if (!userId) throw new UploadThingError("Unauthorized");
 
-      // Whatever is returned here is accessible in onUploadComplete as `metadata`
       return { userId };
     })
     .onUploadComplete(async ({ metadata, file }) => {
-      // This code RUNS ON YOUR SERVER after upload
-      console.log("Upload complete for userId:", metadata.userId);
+      try {
+        // Update user's resume in database
+        const response = await updateUserResume(metadata.userId, file.ufsUrl);
+        const data = await response.json();
 
-      console.log("file url", file.ufsUrl);
+        if (!data.success) {
+          throw new Error(data.message || "Failed to update user's resume");
+        }
 
-      // !!! Whatever is returned here is sent to the clientside `onClientUploadComplete` callback
-      return { uploadedBy: metadata.userId };
+        // Return both the userId and the updated user data
+        return {
+          uploadedBy: metadata.userId,
+          user: data.user,
+        };
+      } catch (error) {
+        console.error("Error updating user's resume:", error);
+        throw new UploadThingError(
+          "Failed to update user's resume in database"
+        );
+      }
     }),
 } satisfies FileRouter;
 

@@ -58,3 +58,43 @@ export async function deleteUser(clerkId: string) {
     );
   }
 }
+
+export async function updateUserResume(clerkId: string, resumeUrl: string) {
+  try {
+    await connectToDB();
+
+    // Find and update the user's resume link
+    const updatedUser = await User.findOneAndUpdate(
+      { clerkId },
+      { resumeLink: resumeUrl },
+      { new: true } // This option returns the updated document
+    );
+
+    if (!updatedUser) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "User not found",
+        },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        user: updatedUser,
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.log("Error in updateUserResume action", error);
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Failed to update resume",
+      },
+      { status: 500 }
+    );
+  }
+}
