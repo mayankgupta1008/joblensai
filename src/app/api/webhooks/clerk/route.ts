@@ -2,7 +2,7 @@ import { clerkClient, WebhookEvent } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { Webhook } from "svix";
-import { createUser } from "@/actions/user.action";
+import { createUser, deleteUser } from "@/actions/user.action";
 
 export async function POST(request: NextRequest) {
   const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   const { id } = evt.data;
   const eventType = evt.type;
 
-  // Create user in mongooDB
+  // Handle user creation
   if (eventType === "user.created") {
     const { id, email_addresses, first_name, last_name } = evt.data;
     const user = {
@@ -70,14 +70,11 @@ export async function POST(request: NextRequest) {
       resumeText: "",
     };
 
-    console.log(user);
+    console.log("Creating user:", user);
     const response = await createUser(user);
     const data = await response.json();
     const newUser = data.user;
 
-    // This code updates the Clerk user's metadata with our MongoDB user ID
-    // This is important because it creates a link between Clerk's authentication system
-    // and our database, allowing us to easily find our user data when we only have the Clerk ID
     if (newUser) {
       const clerkClientInstance = await clerkClient();
       await clerkClientInstance.users.updateUserMetadata(id, {
@@ -96,8 +93,36 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  console.log(`Webhook with ${id} and type ${eventType}`);
-  console.log("Webhook body", body);
+  // Handle user deletion
+  if (eventType === "user.deleted") {
+    console.log("Processing user deletion for ID:", id);
+    try {
+      if (!id) {
+        throw new Error("User ID is undefined");
+      }
+      const response = await deleteUser(id);
+      const data = await response.json();
+      console.log("User deletion response:", data);
+
+      return NextResponse.json(
+        {
+          success: true,
+          message: "User deleted successfully",
+          user: data.user,
+        },
+        { status: 200 }
+      );
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Failed to delete user",
+        },
+        { status: 500 }
+      );
+    }
+  }
 
   return NextResponse.json(
     {
