@@ -74,17 +74,9 @@ export async function updateUserResume(
 
     if (currentUser?.resumeFileKey) {
       try {
-        // Delete the old file using the stored file key
         await utapi.deleteFiles(currentUser.resumeFileKey);
       } catch (error) {
         console.log("Error deleting old resume:", error);
-        return NextResponse.json(
-          {
-            success: false,
-            message: "Failed to update the resume",
-          },
-          { status: 500 }
-        );
       }
     }
 
