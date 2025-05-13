@@ -5,7 +5,7 @@ import { Webhook } from "svix";
 import { createUser } from "@/actions/user.action";
 
 export async function POST(request: NextRequest) {
-  const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
+  const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 
   if (!WEBHOOK_SECRET) {
     return NextResponse.json(
@@ -32,25 +32,21 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  console.log("svix_id", svix_id);
-  console.log("svix_signature", svix_signature);
-  console.log("svix_timestamp", svix_timestamp);
-
   const payload = await request.json();
   const body = JSON.stringify(payload);
 
   const wh = new Webhook(WEBHOOK_SECRET);
 
-  let evt: WebhookEvent | undefined;
+  let evt: WebhookEvent;
 
   try {
     evt = wh.verify(body, {
-      svix_id,
-      svix_signature,
-      svix_timestamp,
+      "svix-id": svix_id,
+      "svix-timestamp": svix_timestamp,
+      "svix-signature": svix_signature,
     }) as WebhookEvent;
   } catch (error) {
-    console.log("Error in clerk webhook", error);
+    console.error("Error: Could not verify webhook:", error);
     return NextResponse.json(
       {
         success: false,

@@ -10,7 +10,12 @@ export async function connectToDB() {
       console.log("Already connected to MongoDB");
       return;
     }
-    await mongoose.connect(MONGODB_URI);
+    await mongoose.connect(MONGODB_URI, {
+      dbName: "cv_tweaker_pro",
+      bufferCommands: false,
+      timeoutMS: 30000,
+    });
+
     console.log("Connected to MongoDB");
   } catch (error: unknown) {
     console.log("Error in db connection", error);
