@@ -15,11 +15,11 @@ export async function parseResume(tempfilepath: string): Promise<string> {
         const urlPattern =
           /https?:\/\/[^\s]+|www\.[^\s]+|\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g;
 
-        let parsedText = data.Pages[0].Texts.map((text) =>
-          decodeURIComponent(text.R[0].T)
-        )
-          .filter((text) => !urlPattern.test(text))
-          .join(" ");
+        let parsedText = data.Pages.map((page) =>
+          page.Texts.map((text) => decodeURIComponent(text.R[0].T))
+            .filter((text) => !urlPattern.test(text))
+            .join(" ")
+        ).join(" ");
 
         // Clean up symbols and add proper spacing
         parsedText = parsedText
@@ -31,7 +31,6 @@ export async function parseResume(tempfilepath: string): Promise<string> {
           .replace(/\s+/g, " ") // Replace multiple spaces with single space
           .trim();
 
-        console.log(parsedText);
         resolve(parsedText);
       });
 
