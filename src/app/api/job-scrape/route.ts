@@ -12,20 +12,10 @@ export async function POST(req: NextRequest) {
   try {
     const job = await scrapeLinkedInJob(jobUrl);
 
-    // Format as plain text
-    const txtContent = `
-Title: ${job.title}
-Company: ${job.company}
-Location: ${job.location}
-Description: ${job.description}
-    `.trim();
-
-    // Return as downloadable .txt file
-    return new NextResponse(txtContent, {
+    return new NextResponse(job.toString(), {
       status: 200,
       headers: {
-        "Content-Type": "text/plain",
-        "Content-Disposition": `attachment; filename="job.txt"`,
+        "Content-Type": "application/json",
       },
     });
   } catch (err) {

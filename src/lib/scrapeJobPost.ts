@@ -5,6 +5,7 @@ export interface JobData {
   company: string;
   location: string;
   description: string;
+  toString: () => string;
 }
 
 export async function scrapeLinkedInJob(jobUrl: string): Promise<JobData> {
@@ -31,5 +32,17 @@ export async function scrapeLinkedInJob(jobUrl: string): Promise<JobData> {
   });
 
   await browser.close();
-  return job;
+
+  // Convert job data to a single string
+  const jobString = `
+Title: ${job.title}
+Company: ${job.company}
+Location: ${job.location}
+Description: ${job.description}
+  `.trim();
+
+  return {
+    ...job,
+    toString: () => jobString,
+  };
 }
