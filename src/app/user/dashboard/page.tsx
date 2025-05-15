@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import {
   FileText,
   Link as LinkIcon,
-  ChevronRight,
   Wand2,
   Cpu,
   Check,
@@ -30,8 +29,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { UploadButton } from "@/lib/uploadthing";
+import toast from "react-hot-toast";
 
 interface Model {
   id: string;
@@ -181,12 +181,16 @@ function DashboardPage() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="flex-grow flex items-end">
-              <Link href="/user/upload-cv" className="w-full">
-                <Button className="w-full justify-between">
-                  Upload CV <ChevronRight className="h-4 w-4" />
-                </Button>
-              </Link>
+            <CardContent className="flex-grow flex items-center justify-center">
+              <UploadButton
+                endpoint="pdfUploader"
+                onClientUploadComplete={() => {
+                  toast.success("CV uploaded successfully");
+                }}
+                onUploadError={(error: Error) => {
+                  toast.error(`Upload failed: ${error.message}`);
+                }}
+              />
             </CardContent>
           </Card>
         </div>
