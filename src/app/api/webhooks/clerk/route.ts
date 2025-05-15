@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       clerkId: id,
       email: email_addresses[0].email_address,
       fullName: first_name + " " + last_name,
-      resumeLink: "",
+      resumeUrl: "",
       resumeText: "",
     };
 

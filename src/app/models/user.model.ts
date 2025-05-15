@@ -15,7 +15,7 @@ const userSchema = new Schema(
       type: String,
       required: true,
     },
-    resumeLink: {
+    resumeUrl: {
       type: String,
       required: false,
     },

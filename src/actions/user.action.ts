@@ -11,7 +11,7 @@ export async function createUser(user: {
   clerkId: string;
   email: string;
   fullName: string;
-  resumeLink: string;
+  resumeUrl: string;
   resumeText: string;
 }) {
   try {
@@ -84,7 +84,7 @@ export async function updateUserResume(
     const updatedUser = await User.findOneAndUpdate(
       { clerkId },
       {
-        resumeLink: resumeUrl,
+        resumeUrl: resumeUrl.trim(),
         resumeFileKey: fileKey,
       },
       { new: true }
