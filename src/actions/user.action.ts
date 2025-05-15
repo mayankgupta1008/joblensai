@@ -124,7 +124,17 @@ export async function updateUserResume(
       await fs.unlink(tempFilePath);
 
       // Update the resume text in the database
-      await updateUserResumeText(clerkId, resumeText);
+      const updatedUser = await updateUserResumeText(clerkId, resumeText);
+
+      if (!updatedUser) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Failed to update resume text",
+          },
+          { status: 500 }
+        );
+      }
 
       return NextResponse.json(
         {
