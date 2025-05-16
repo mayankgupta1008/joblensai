@@ -1,5 +1,4 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { streamText } from "ai";
 import { scrapeLinkedInJob } from "./scrapeJobPost";
 import { connectToDB } from "./db";
 import User from "@/app/models/user.model";
@@ -52,24 +51,30 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
       apiKey: process.env.OPENROUTER_API_KEY,
     });
 
-    const response = streamText({
-      model: openrouter(modelName),
-      prompt: `
-      You are a helpful assistant that can analyze a resume and a job description to provide suggestions to the user on how the user can improve their resume according to the job description.
-      Job Description: ${jobDescription}
-      Resume: ${user.resumeText}
-      `,
+    const response = await openrouter(modelName).doGenerate({
+      inputFormat: "prompt",
+      mode: { type: "regular" },
+      prompt: [
+        {
+          role: "system",
+          content: `You are a helpful assistant that can analyze a resume and a job description to provide suggestions to the user on how the user can improve their resume according to the job description.`,
+        },
+        {
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: `Job Description: ${jobDescription}
+            Resume: ${user.resumeText}`,
+            },
+          ],
+        },
+      ],
     });
-
-    if (!response) {
-      return NextResponse.json(
-        { success: false, message: "Error in generating suggestions" },
-        { status: 500 }
-      );
-    }
-
-    await response.consumeStream();
-    return NextResponse.json({ success: true, data: response.text });
+    return NextResponse.json({
+      success: true,
+      data: response.text,
+    });
   } catch (error) {
     console.error("Error in getSuggestion:", error);
     return NextResponse.json(

@@ -8,6 +8,7 @@ import {
   Cpu,
   Check,
   ChevronDown,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +42,9 @@ function DashboardPage() {
   const [models, setModels] = useState<Model[]>([]);
   const [selectedModel, setSelectedModel] = useState("");
   const [open, setOpen] = useState(false);
+  const [jobUrl, setJobUrl] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [aiResponse, setAiResponse] = useState("");
 
   useEffect(() => {
     async function fetchModels() {
@@ -50,11 +54,73 @@ function DashboardPage() {
         setModels(data.data);
       } catch (error) {
         console.error("Error fetching models:", error);
+        toast.error("Failed to fetch AI models");
       }
     }
 
     fetchModels();
   }, []);
+
+  const handleMagicClick = async () => {
+    if (!selectedModel) {
+      toast.error("Please select an AI model");
+      return;
+    }
+    if (!jobUrl) {
+      toast.error("Please enter a job posting URL");
+      return;
+    }
+
+    setIsLoading(true);
+    setAiResponse("");
+
+    try {
+      const response = await fetch("/api/ai-response", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          modelName: selectedModel,
+          jobUrl: jobUrl,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        // Handle specific error cases
+        switch (response.status) {
+          case 401:
+            toast.error("Please sign in to continue");
+            break;
+          case 404:
+            toast.error("User not found. Please try signing in again");
+            break;
+          case 400:
+            toast.error(
+              data.message || "Invalid request. Please check your inputs"
+            );
+            break;
+          default:
+            toast.error("Failed to analyze CV. Please try again.");
+        }
+        return;
+      }
+
+      if (data.success) {
+        setAiResponse(data.data);
+        toast.success("CV analysis complete!");
+      } else {
+        toast.error(data.message || "Failed to analyze CV");
+      }
+    } catch (error) {
+      console.error("Error getting AI response:", error);
+      toast.error("Failed to analyze CV. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="space-y-16 py-8">
@@ -142,7 +208,7 @@ function DashboardPage() {
             </CardContent>
           </Card>
 
-          {/* Step 1: Job Posting */}
+          {/* Job Posting Card */}
           <Card className="flex flex-col">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
@@ -161,12 +227,14 @@ function DashboardPage() {
               <input
                 type="url"
                 placeholder="LinkedIn Job Post URL"
+                value={jobUrl}
+                onChange={(e) => setJobUrl(e.target.value)}
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               />
             </CardContent>
           </Card>
 
-          {/* Step 2: CV Upload */}
+          {/* CV Upload Card */}
           <Card className="flex flex-col">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
@@ -199,12 +267,49 @@ function DashboardPage() {
       {/* Magic Button Section */}
       <section className="mx-auto max-w-5xl px-4 md:px-0">
         <div className="flex justify-center">
-          <Button size="lg" className="gap-2">
-            <Wand2 className="h-5 w-5" />
-            Do The Magic
+          <Button
+            size="lg"
+            className="gap-2"
+            onClick={handleMagicClick}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" />
+                Analyzing...
+              </>
+            ) : (
+              <>
+                <Wand2 className="h-5 w-5" />
+                Do The Magic
+              </>
+            )}
           </Button>
         </div>
       </section>
+
+      {/* AI Response Section */}
+      {aiResponse && (
+        <section className="mx-auto max-w-5xl px-4 md:px-0">
+          <Card>
+            <CardHeader>
+              <div className="flex items-start justify-between">
+                <div className="space-y-2">
+                  <CardTitle>AI Analysis Results</CardTitle>
+                  <CardDescription>
+                    Here are the suggestions to optimize your CV
+                  </CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="rounded-md border bg-muted/50 p-4">
+                <div className="whitespace-pre-wrap text-sm">{aiResponse}</div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+      )}
     </div>
   );
 }
