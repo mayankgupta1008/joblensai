@@ -250,7 +250,7 @@ function Footer() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} CV Tweaker Pro. All rights reserved.
+            © {new Date().getFullYear()} CareerForge AI. All rights reserved.
           </p>
         </div>
       </div>
