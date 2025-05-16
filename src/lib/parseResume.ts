@@ -38,6 +38,7 @@ export async function parseResume(tempfilepath: string): Promise<string> {
         reject(error);
       });
     } catch (error) {
+      console.log("Error in parseResume", error);
       reject(error);
     }
   });

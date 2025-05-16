@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { NextResponse } from "next/server";
 
 export async function connectToDB() {
   try {
@@ -19,5 +20,12 @@ export async function connectToDB() {
     console.log("Connected to MongoDB");
   } catch (error: unknown) {
     console.log("Error in db connection", error);
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Internal server error",
+      },
+      { status: 500 }
+    );
   }
 }
