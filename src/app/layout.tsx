@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
@@ -52,6 +53,15 @@ export default function RootLayout({
             <Toaster />
             <Footer />
           </ThemeProvider>
+
+          {process.env.NODE_ENV === "production" && (
+            <Script
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1741502694516537"
+              strategy="afterInteractive"
+              crossOrigin="anonymous"
+              async
+            />
+          )}
         </body>
       </html>
     </ClerkProvider>
