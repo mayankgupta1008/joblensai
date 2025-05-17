@@ -180,7 +180,12 @@ function DashboardPage() {
                     }
                     style={{ minWidth: 0 }}
                   >
-                    <span className="truncate min-w-0 flex-1 text-left text-xs sm:text-sm">
+                    <span
+                      className={cn(
+                        "truncate min-w-0 flex-1 text-left text-xs sm:text-sm",
+                        !selectedModel && "text-muted-foreground"
+                      )}
+                    >
                       {selectedModel
                         ? models.find((model) => model.id === selectedModel)?.id
                         : "Select a model..."}
@@ -275,6 +280,7 @@ function DashboardPage() {
             <CardContent className="flex-grow flex items-center justify-center">
               <UploadButton
                 endpoint="pdfUploader"
+                className="mt-4 ut-button:bg-primary ut-button:text-white ut-button:hover:bg-primary/90 dark:ut-button:bg-primary/90 dark:ut-button:text-black dark:ut-button:hover:bg-primary"
                 onClientUploadComplete={() => {
                   toast.success("CV uploaded successfully");
                 }}
