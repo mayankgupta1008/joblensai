@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import Image from "next/image";
 
 function Footer() {
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -13,6 +14,35 @@ function Footer() {
 
   return (
     <footer className="mx-auto max-w-full justify-center border-t border-black/20 dark:border-white/30">
+      {/* Founder Testimonial Section */}
+      <div className="w-full flex flex-col items-center py-10 px-4 bg-gradient-to-b from-gray-50 via-white to-transparent dark:from-gray-900 dark:via-black">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 tracking-tight">
+          Meet The Founder
+        </h2>
+        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
+          <Image
+            src="/founder.png"
+            alt=""
+            className="w-20 h-20 md:w-24 md:h-24 rounded-full shadow-lg object-cover border-2 border-primary mb-3 md:mb-0 justify-center"
+            width={300}
+            height={300}
+          />
+          <div className="text-center md:text-left max-w-xl">
+            <p className="text-lg md:text-xl italic mb-2 text-muted-foreground">
+              “Building CareerForge AI was about empowering job seekers to make
+              data-driven decisions. Our mission is to simplify job search for
+              everyone, with tools that are as intuitive as they are powerful.”
+            </p>
+            <span className="block font-semibold text-primary">
+              Mayank Gupta
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              Founder & Product Architect, CareerForge AI
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto px-4 py-8">
         {/* Mobile Accordion Footer */}
         <div className="md:hidden space-y-4">
@@ -49,10 +79,18 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/templates"
+                    href="/about"
                     className="text-sm text-muted-foreground hover:text-primary block py-2"
                   >
-                    Templates
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="text-sm text-muted-foreground hover:text-primary block py-2"
+                  >
+                    Contact
                   </Link>
                 </li>
               </ul>
@@ -76,18 +114,18 @@ function Footer() {
               <ul className="space-y-2 pb-4">
                 <li>
                   <Link
-                    href="/blog"
+                    href="/usage"
                     className="text-sm text-muted-foreground hover:text-primary block py-2"
                   >
-                    Blog
+                    How to use?
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/help"
+                    href="/feedback"
                     className="text-sm text-muted-foreground hover:text-primary block py-2"
                   >
-                    Help Center
+                    Feedback
                   </Link>
                 </li>
                 <li>
@@ -170,10 +208,18 @@ function Footer() {
               </li>
               <li>
                 <Link
-                  href="/templates"
+                  href="/about"
                   className="text-sm text-muted-foreground hover:text-primary"
                 >
-                  Templates
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-sm text-muted-foreground hover:text-primary"
+                >
+                  Contact
                 </Link>
               </li>
             </ul>
