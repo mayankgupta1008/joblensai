@@ -209,6 +209,7 @@ function DashboardPage() {
                             );
                             setOpen(false);
                           }}
+                          title={model.id}
                         >
                           <Check
                             className={cn(
