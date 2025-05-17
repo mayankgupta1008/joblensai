@@ -150,7 +150,7 @@ function DashboardPage() {
       <section className="mx-auto max-w-5xl px-4 md:px-0">
         <div className="grid gap-6 md:grid-cols-3 overflow-hidden">
           {/* Model Selection Card */}
-          <Card className="flex flex-col overflow-hidden">
+          <Card className="flex flex-col overflow-hidden border-gray-300 dark:border-white/20">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
@@ -172,7 +172,7 @@ function DashboardPage() {
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    className="w-full justify-between px-3 py-2"
+                    className="w-full justify-between px-3 py-2 border-gray-300 dark:border-white/20"
                     title={
                       selectedModel
                         ? models.find((model) => model.id === selectedModel)?.id
@@ -237,7 +237,7 @@ function DashboardPage() {
           </Card>
 
           {/* Job Posting Card */}
-          <Card className="flex flex-col">
+          <Card className="flex flex-col border-gray-300 dark:border-white/20">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
@@ -257,13 +257,13 @@ function DashboardPage() {
                 placeholder="LinkedIn Job Post URL"
                 value={jobUrl}
                 onChange={(e) => setJobUrl(e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border-gray-300 dark:border-white/20"
               />
             </CardContent>
           </Card>
 
           {/* CV Upload Card */}
-          <Card className="flex flex-col">
+          <Card className="flex flex-col border-gray-300 dark:border-white/20">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
@@ -320,7 +320,7 @@ function DashboardPage() {
       {/* AI Response Section */}
       {aiResponse && (
         <section className="mx-auto max-w-5xl px-4 md:px-0">
-          <Card>
+          <Card className="border-gray-300 dark:border-white/20">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="space-y-2">

@@ -3,7 +3,19 @@ import { NextResponse } from "next/server";
 
 // Create route matcher are more powerful as compared to startswith
 
-const isPublicRoutes = createRouteMatcher(["/auth/:path*", "/"]);
+const isPublicRoutes = createRouteMatcher([
+  "/auth/:path*",
+  "/",
+  "/help",
+  "/privacy-policy",
+  "/terms",
+  "/cookies",
+  "/contact",
+  "/about",
+  "/pricing",
+  "/features",
+  "/faq",
+]);
 
 const isProtectedRoutes = createRouteMatcher(["/user/:path*"]);
 

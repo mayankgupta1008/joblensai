@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Linkedin } from "lucide-react";
 import Image from "next/image";
 
 function Footer() {
@@ -39,6 +39,15 @@ function Footer() {
             <span className="block text-sm text-muted-foreground">
               Founder & Product Architect, CareerForge AI
             </span>
+            <Link
+              href="https://www.linkedin.com/in/mayankgupta10082000/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mt-1"
+            >
+              <Linkedin className="h-4 w-4" />
+              Connect with me on LinkedIn
+            </Link>
           </div>
         </div>
       </div>
@@ -231,10 +240,10 @@ function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/blog"
+                  href="/how-to-use"
                   className="text-sm text-muted-foreground hover:text-primary"
                 >
-                  Blog
+                  How to use?
                 </Link>
               </li>
               <li>
