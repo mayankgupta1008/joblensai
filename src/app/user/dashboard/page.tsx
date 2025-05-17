@@ -162,10 +162,17 @@ function DashboardPage() {
                     role="combobox"
                     aria-expanded={open}
                     className="w-full justify-between"
+                    title={
+                      selectedModel
+                        ? models.find((model) => model.id === selectedModel)?.id
+                        : "Select a model..."
+                    }
                   >
-                    {selectedModel
-                      ? models.find((model) => model.id === selectedModel)?.id
-                      : "Select a model..."}
+                    <span className="truncate min-w-0 flex-1 text-left">
+                      {selectedModel
+                        ? models.find((model) => model.id === selectedModel)?.id
+                        : "Select a model..."}
+                    </span>
                     <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
