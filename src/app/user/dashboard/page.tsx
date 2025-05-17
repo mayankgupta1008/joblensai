@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   FileText,
   Link as LinkIcon,
@@ -45,6 +45,10 @@ function DashboardPage() {
   const [jobUrl, setJobUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [aiResponse, setAiResponse] = useState("");
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [dropdownWidth, setDropdownWidth] = useState<number | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     async function fetchModels() {
@@ -60,6 +64,12 @@ function DashboardPage() {
 
     fetchModels();
   }, []);
+
+  useEffect(() => {
+    if (open && buttonRef.current) {
+      setDropdownWidth(buttonRef.current.offsetWidth);
+    }
+  }, [open, selectedModel, models]);
 
   const handleMagicClick = async () => {
     if (!selectedModel) {
@@ -138,9 +148,9 @@ function DashboardPage() {
 
       {/* Steps Section */}
       <section className="mx-auto max-w-5xl px-4 md:px-0">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3 overflow-hidden">
           {/* Model Selection Card */}
-          <Card className="flex flex-col">
+          <Card className="flex flex-col overflow-hidden">
             <CardHeader className="flex-none">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
@@ -158,17 +168,19 @@ function DashboardPage() {
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                   <Button
+                    ref={buttonRef}
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
-                    className="w-full justify-between"
+                    className="w-full justify-between px-3 py-2"
                     title={
                       selectedModel
                         ? models.find((model) => model.id === selectedModel)?.id
                         : "Select a model..."
                     }
+                    style={{ minWidth: 0 }}
                   >
-                    <span className="truncate min-w-0 flex-1 text-left">
+                    <span className="truncate min-w-0 flex-1 text-left text-xs sm:text-sm">
                       {selectedModel
                         ? models.find((model) => model.id === selectedModel)?.id
                         : "Select a model..."}
@@ -177,7 +189,8 @@ function DashboardPage() {
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent
-                  className="w-full p-0 max-h-64 overflow-y-auto"
+                  className="p-0 max-h-64 overflow-y-auto"
+                  style={dropdownWidth ? { width: dropdownWidth } : undefined}
                   side="bottom"
                   align="start"
                   avoidCollisions={false}
@@ -205,7 +218,9 @@ function DashboardPage() {
                                 : "opacity-0"
                             )}
                           />
-                          {model.id}
+                          <span className="truncate min-w-0 flex-1">
+                            {model.id}
+                          </span>
                         </CommandItem>
                       ))}
                     </CommandGroup>
