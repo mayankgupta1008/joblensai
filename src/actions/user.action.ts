@@ -3,7 +3,7 @@
 "use server";
 
 import { connectToDB } from "@/lib/db";
-import User from "@/app/models/user.model";
+import User from "@/models/user.model";
 import { NextResponse } from "next/server";
 import { UTApi } from "uploadthing/server";
 import { parseResume } from "@/lib/parseResume";

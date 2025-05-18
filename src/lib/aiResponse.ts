@@ -1,7 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { scrapeLinkedInJob } from "./scrapeJobPost";
 import { connectToDB } from "./db";
-import User from "@/app/models/user.model";
+import User from "@/models/user.model";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
