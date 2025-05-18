@@ -72,14 +72,6 @@ function Footer() {
               <ul className="space-y-2 pb-4">
                 <li>
                   <Link
-                    href="/features"
-                    className="text-sm text-muted-foreground hover:text-primary block py-2"
-                  >
-                    Features
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/pricing"
                     className="text-sm text-muted-foreground hover:text-primary block py-2"
                   >
@@ -199,14 +191,6 @@ function Footer() {
           <div className="mx-auto justify-center">
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/features"
-                  className="text-sm text-muted-foreground hover:text-primary"
-                >
-                  Features
-                </Link>
-              </li>
               <li>
                 <Link
                   href="/pricing"

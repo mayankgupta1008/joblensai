@@ -3,8 +3,9 @@ import { NextResponse } from "next/server";
 
 // Create route matcher are more powerful as compared to startswith
 
-const isPublicRoutes = createRouteMatcher([
-  "/auth/:path*",
+const isPublicRoutes = createRouteMatcher(["/auth/:path*"]);
+
+const alwaysAccessedRoutes = createRouteMatcher([
   "/",
   "/help",
   "/privacy-policy",
@@ -13,7 +14,6 @@ const isPublicRoutes = createRouteMatcher([
   "/contact",
   "/about",
   "/pricing",
-  "/features",
   "/faq",
 ]);
 
@@ -23,6 +23,11 @@ const isProtectedRoutesApi = createRouteMatcher(["/api/user/:path*"]);
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
+
+  // First check if the route is always accessible
+  if (alwaysAccessedRoutes(req)) {
+    return NextResponse.next();
+  }
 
   if (userId && isPublicRoutes(req)) {
     return NextResponse.redirect(new URL("/user/dashboard", req.url));

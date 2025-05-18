@@ -49,6 +49,7 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
     // Initialize OpenRouter and get response
     const openrouter = createOpenRouter({
       apiKey: process.env.OPENROUTER_API_KEY,
+      baseURL: "https://openrouter.ai/api/v1",
     });
 
     const response = await openrouter(modelName).doGenerate({
@@ -57,7 +58,7 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
       prompt: [
         {
           role: "system",
-          content: `You are a helpful assistant that can analyze a resume and a job description to provide suggestions to the user on how the user can improve their resume according to the job description.`,
+          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions. Provide only the final recommendations in a clear, bullet-point format without any thinking process or analysis.`,
         },
         {
           role: "user",
@@ -65,11 +66,20 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
             {
               type: "text",
               text: `Job Description: ${jobDescription}
-            Resume: ${user.resumeText}`,
+              Resume: ${user.resumeText}
+              
+              Provide a bullet-point list of specific recommendations to improve this resume for the job description. Focus on:
+              1. Skills alignment
+              2. Experience modifications
+              3. Format improvements
+              4. Key achievements to highlight
+              
+              Format your response as a clean bullet-point list only.`,
             },
           ],
         },
       ],
+      temperature: 0.3,
     });
     return NextResponse.json({
       success: true,
