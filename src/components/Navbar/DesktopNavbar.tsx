@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Settings } from "lucide-react";
+import { Settings, Home, Info, Shield, Cookie } from "lucide-react";
 import {
   SignedIn,
   SignedOut,
@@ -16,6 +16,29 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const logo = "/icon.png";
+
+const publicPages = [
+  {
+    icon: Home,
+    label: "Home",
+    href: "/",
+  },
+  {
+    icon: Info,
+    label: "About",
+    href: "/about",
+  },
+  {
+    icon: Shield,
+    label: "Privacy",
+    href: "/privacy",
+  },
+  {
+    icon: Cookie,
+    label: "Cookies",
+    href: "/cookies",
+  },
+];
 
 function DesktopNavbar() {
   const router = useRouter();
@@ -32,12 +55,22 @@ function DesktopNavbar() {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <SignedIn>{/* No navigation items */}</SignedIn>
+        <nav className="hidden md:flex items-center gap-6">
+          {publicPages.map((item) => (
+            <Button
+              key={item.href}
+              variant="ghost"
+              className="gap-2"
+              onClick={() => router.push(item.href)}
+            >
+              <item.icon className="h-4 w-4" />
+              {item.label}
+            </Button>
+          ))}
         </nav>
 
         {/* Right side actions */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="flex items-center gap-4">
           <ModeToggle />
 
           <SignedIn>

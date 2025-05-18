@@ -10,6 +10,9 @@ import {
   CreditCard,
   Shield,
   LogOut,
+  Home,
+  Info,
+  Cookie,
 } from "lucide-react";
 import {
   SignedIn,
@@ -30,6 +33,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
+import { useClerk } from "@clerk/nextjs";
 
 const logo = "/icon.png";
 
@@ -61,8 +65,42 @@ const settingsItems = [
   },
 ];
 
+const publicPages = [
+  {
+    icon: Home,
+    label: "Home",
+    href: "/",
+  },
+  {
+    icon: Info,
+    label: "About",
+    href: "/about",
+  },
+  {
+    icon: Shield,
+    label: "Privacy",
+    href: "/privacy",
+  },
+  {
+    icon: Cookie,
+    label: "Cookies",
+    href: "/cookies",
+  },
+];
+
 function MobileNavbar() {
   const router = useRouter();
+  const { signOut } = useClerk();
+  const [open, setOpen] = React.useState(false);
+
+  const handleSignOut = () => {
+    signOut();
+  };
+
+  const handleNavigation = (href: string) => {
+    router.push(href);
+    setOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-black/20 dark:border-white/30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -76,7 +114,7 @@ function MobileNavbar() {
         </div>
 
         {/* Mobile Menu */}
-        <Sheet>
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button
               variant="outline"
@@ -94,8 +132,24 @@ function MobileNavbar() {
             <div className="flex flex-col space-y-4 mt-6">
               <ModeToggle />
 
+              {/* Update Public Pages Section */}
+              <div className="space-y-2">
+                {publicPages.map((item) => (
+                  <Button
+                    key={item.href}
+                    variant="ghost"
+                    className="w-full justify-start"
+                    onClick={() => handleNavigation(item.href)}
+                  >
+                    <item.icon className="mr-2 h-4 w-4" />
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
+              <Separator />
+
               <SignedIn>
-                {/* Settings Section */}
+                {/* Update Settings Section */}
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium px-2">Settings</h4>
                   {settingsItems.map((item) => (
@@ -103,7 +157,7 @@ function MobileNavbar() {
                       key={item.href}
                       variant="ghost"
                       className="w-full justify-start"
-                      onClick={() => router.push(item.href)}
+                      onClick={() => handleNavigation(item.href)}
                     >
                       <item.icon className="mr-2 h-4 w-4" />
                       {item.label}
@@ -126,9 +180,7 @@ function MobileNavbar() {
                 <Button
                   variant="ghost"
                   className="w-full justify-start text-destructive"
-                  onClick={() => {
-                    /* Handle sign out */
-                  }}
+                  onClick={handleSignOut}
                 >
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign out
