@@ -49,7 +49,6 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
     // Initialize OpenRouter and get response
     const openrouter = createOpenRouter({
       apiKey: process.env.OPENROUTER_API_KEY,
-      baseURL: "https://openrouter.ai/api/v1",
     });
 
     const response = await openrouter(modelName).doGenerate({
@@ -68,13 +67,9 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
               text: `Job Description: ${jobDescription}
               Resume: ${user.resumeText}
               
-              Provide a bullet-point list of specific recommendations to improve this resume for the job description. Focus on:
-              1. Skills alignment
-              2. Experience modifications
-              3. Format improvements
-              4. Key achievements to highlight
+              Provide a bullet-point list of specific recommendations to improve this resume for the job description.
               
-              Format your response as a clean bullet-point list only.`,
+              Format your response as a clean bullet-point list only. And also mention simple and short examples.`,
             },
           ],
         },

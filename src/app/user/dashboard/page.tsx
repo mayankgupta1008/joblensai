@@ -33,6 +33,7 @@ import {
 import { cn } from "@/lib/utils";
 import { UploadButton } from "@/lib/uploadthing";
 import toast from "react-hot-toast";
+import ReactMarkdown from "react-markdown";
 
 interface Model {
   id: string;
@@ -333,7 +334,9 @@ function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="rounded-md border bg-muted/50 p-4">
-                <div className="whitespace-pre-wrap text-sm">{aiResponse}</div>
+                <div className="prose dark:prose-invert max-w-none">
+                  <ReactMarkdown>{aiResponse}</ReactMarkdown>
+                </div>
               </div>
             </CardContent>
           </Card>
