@@ -30,8 +30,6 @@ export async function parseResume(tempfilepath: string): Promise<string> {
         // Remove PII
         const cleanedText = await piiRemover.removePII(parsedText);
 
-        console.log(cleanedText);
-
         resolve(cleanedText);
       });
 
