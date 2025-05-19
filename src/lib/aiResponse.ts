@@ -67,7 +67,6 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
               text: `Job Description: ${jobDescription}
               Resume: ${user.resumeText}
               Analyze the job description and the resume and provide a bullet-point list of specific recommendations to improve this resume according to the job description.
-              
               Format your response as a clean bullet-point list only. Explain the reason for each recommendation and mention simple and short examples.`,
             },
           ],
