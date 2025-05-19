@@ -56,7 +56,10 @@ function DashboardPage() {
       try {
         const response = await fetch("https://openrouter.ai/api/v1/models");
         const data = await response.json();
-        setModels(data.data);
+        const filteredModels = data.data.filter((model: Model) =>
+          model.id.endsWith(":free")
+        );
+        setModels(filteredModels);
       } catch (error) {
         console.error("Error fetching models:", error);
         toast.error("Failed to fetch AI models");
