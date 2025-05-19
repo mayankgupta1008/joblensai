@@ -7,38 +7,50 @@ interface CompromiseEntity {
 }
 
 export class PIIRemover {
-  private emailPattern = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-  private phonePattern = /(\+\d{1,3}[-.]?)?\(?\d{3}\)?[-.]?\d{3}[-.]?\d{4}/g;
-  private urlPattern =
-    /https?:\/\/[^\s]+|www\.[^\s]+|\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g;
+  // Combined regex pattern for faster matching
+  private combinedPattern = new RegExp(
+    [
+      /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/, // email
+      /(\+\d{1,3}[-.]?)?\(?\d{3}\)?[-.]?\d{3}[-.]?\d{4}/, // phone
+      /https?:\/\/[^\s]+|www\.[^\s]+|\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/, // url
+    ]
+      .map((pattern) => pattern.source)
+      .join("|"),
+    "g"
+  );
 
   async removePII(text: string): Promise<string> {
-    let cleanedText = text
-      .replace(this.emailPattern, "")
-      .replace(this.phonePattern, "")
-      .replace(this.urlPattern, "");
+    // Single NLP pass
+    const doc = nlp(text);
 
-    // Use compromise for better entity recognition
-    const doc = nlp(cleanedText);
+    // Collect all entities in one go
+    const entities = [
+      ...doc.people().json(),
+      ...doc.places().json(),
+      ...doc.organizations().json(),
+    ];
 
-    // Get all people names as an array
-    const people = doc.people().json();
-    people.forEach((person: CompromiseEntity) => {
-      cleanedText = cleanedText.replace(person.text, "");
+    // Create a map of replacements for single pass
+    const replacements = new Map<string, string>();
+
+    // Add regex matches
+    let match;
+    while ((match = this.combinedPattern.exec(text)) !== null) {
+      replacements.set(match[0], "");
+    }
+
+    // Add NLP entities
+    entities.forEach((entity: CompromiseEntity) => {
+      replacements.set(entity.text, "");
     });
 
-    // Similarly for places and organizations
-    const places = doc.places().json();
-    places.forEach((place: CompromiseEntity) => {
-      cleanedText = cleanedText.replace(place.text, "");
+    // Single replacement pass
+    let cleanedText = text;
+    replacements.forEach((replacement, original) => {
+      cleanedText = cleanedText.replace(original, replacement);
     });
 
-    const organizations = doc.organizations().json();
-    organizations.forEach((org: CompromiseEntity) => {
-      cleanedText = cleanedText.replace(org.text, "");
-    });
-
-    // Clean up any extra spaces created by removals
-    return cleanedText.replace(/\s+/g, " ").trim();
+    // Final normalization
+    return nlp(cleanedText).normalize().trim().text();
   }
 }
