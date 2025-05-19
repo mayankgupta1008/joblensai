@@ -1,51 +1,12 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { scrapeLinkedInJob } from "./scrapeJobPost";
-import { connectToDB } from "./db";
-import User from "@/models/user.model";
-import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-export async function getSuggestion(modelName: string, jobUrl: string) {
+export async function getSuggestion(
+  modelName: string,
+  jobDescription: string,
+  resumeText: string
+) {
   try {
-    await connectToDB();
-    const { userId } = await auth();
-
-    // Validate user authentication and existence
-    if (!userId) {
-      return NextResponse.json(
-        { success: false, message: "Unauthorized" },
-        { status: 401 }
-      );
-    }
-
-    const user = await User.findOne({ clerkId: userId });
-    if (!user) {
-      return NextResponse.json(
-        { success: false, message: "User not found" },
-        { status: 404 }
-      );
-    }
-
-    // Validate required parameters
-    if (!modelName || !jobUrl) {
-      return NextResponse.json(
-        { success: false, message: "Model name and job URL are required" },
-        { status: 400 }
-      );
-    }
-
-    // Get job description and validate resume
-    const jobDescription = await scrapeLinkedInJob(jobUrl);
-    if (!jobDescription || !user.resumeText) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Resume text and job description are required",
-        },
-        { status: 400 }
-      );
-    }
-
     // Initialize OpenRouter and get response
     const openrouter = createOpenRouter({
       apiKey: process.env.OPENROUTER_API_KEY,
@@ -57,7 +18,7 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
       prompt: [
         {
           role: "system",
-          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions. Provide only the final recommendations in a clear, bullet-point format without any thinking process or analysis.`,
+          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions. Provide only the final recommendations in a clear, write the answers in bullet-point format only and in the final output dont send the your thinking process text`,
         },
         {
           role: "user",
@@ -65,15 +26,23 @@ export async function getSuggestion(modelName: string, jobUrl: string) {
             {
               type: "text",
               text: `Job Description: ${jobDescription}
-              Resume: ${user.resumeText}
-              Analyze the job description and the resume and provide a bullet-point list of specific recommendations to improve this resume according to the job description.
-              Format your response as a clean bullet-point list only. Explain the reason for each recommendation and mention simple and short examples.`,
+              Resume: ${resumeText}
+              Analyze the job description and the resume and provide a bullet-point list of specific recommendations to improve this resume according to the job description. Explain the reason for each recommendation and mention simple and short examples.`,
             },
           ],
         },
       ],
+
       temperature: 0.3,
     });
+
+    if (!response.text) {
+      return NextResponse.json(
+        { success: false, message: "No response from AI" },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       data: response.text,
