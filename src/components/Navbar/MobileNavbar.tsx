@@ -2,18 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Menu,
-  User,
-  Settings,
-  Bell,
-  CreditCard,
-  Shield,
-  LogOut,
-  Home,
-  Info,
-  Cookie,
-} from "lucide-react";
+import { Menu, User, Shield, Home, Info, Cookie, Settings } from "lucide-react";
 import {
   SignedIn,
   SignedOut,
@@ -33,37 +22,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
-import { useClerk } from "@clerk/nextjs";
 
 const logo = "/icon.png";
-
-const settingsItems = [
-  {
-    icon: User,
-    label: "Profile",
-    href: "/user/settings/profile",
-  },
-  {
-    icon: Bell,
-    label: "Notifications",
-    href: "/user/settings/notifications",
-  },
-  {
-    icon: CreditCard,
-    label: "Billing",
-    href: "/user/settings/billing",
-  },
-  {
-    icon: Shield,
-    label: "Security",
-    href: "/user/settings/security",
-  },
-  {
-    icon: Settings,
-    label: "Preferences",
-    href: "/user/settings/preferences",
-  },
-];
 
 const publicPages = [
   {
@@ -88,14 +48,17 @@ const publicPages = [
   },
 ];
 
+const settingsItems = [
+  {
+    icon: Settings,
+    label: "Settings",
+    href: "/user/settings",
+  },
+];
+
 function MobileNavbar() {
   const router = useRouter();
-  const { signOut } = useClerk();
   const [open, setOpen] = React.useState(false);
-
-  const handleSignOut = () => {
-    signOut();
-  };
 
   const handleNavigation = (href: string) => {
     router.push(href);
@@ -149,7 +112,7 @@ function MobileNavbar() {
               <Separator />
 
               <SignedIn>
-                {/* Update Settings Section */}
+                {/* Settings Section */}
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium px-2">Settings</h4>
                   {settingsItems.map((item) => (
@@ -168,23 +131,23 @@ function MobileNavbar() {
                 {/* Account Section */}
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Account</span>
-                  <UserButton
-                    afterSignOutUrl="/"
-                    appearance={{
-                      elements: {
-                        userButtonAvatarBox: "h-8 w-8",
-                      },
-                    }}
-                  />
+                  <div className="relative">
+                    <UserButton
+                      appearance={{
+                        elements: {
+                          userButtonPopoverCard: {
+                            pointerEvents: "auto",
+                            zIndex: 100,
+                          },
+                          userButtonBox: {
+                            pointerEvents: "auto",
+                          },
+                        },
+                      }}
+                      afterSignOutUrl="/"
+                    />
+                  </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  className="w-full justify-start text-destructive"
-                  onClick={handleSignOut}
-                >
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Sign out
-                </Button>
               </SignedIn>
 
               <SignedOut>

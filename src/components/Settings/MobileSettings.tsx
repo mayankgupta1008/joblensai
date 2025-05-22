@@ -14,7 +14,6 @@ import {
   User,
   CreditCard,
   HelpCircle,
-  AlertTriangle,
   MessageCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -45,21 +44,11 @@ export function MobileSettings({
       label: "Help & Support",
       icon: <HelpCircle className="h-4 w-4" />,
     },
-    {
-      id: "danger",
-      label: "Danger Zone",
-      icon: <AlertTriangle className="h-4 w-4" />,
-    },
   ];
 
   const getActiveTabLabel = () => {
     const activeTabObj = tabs.find((tab) => tab.id === activeTab);
     return activeTabObj ? activeTabObj.label : "Profile";
-  };
-
-  const handleDeleteAccount = () => {
-    // Add your account deletion logic here
-    console.log("Delete account clicked");
   };
 
   const handleHelp = () => {
@@ -124,26 +113,7 @@ export function MobileSettings({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {activeTab === "danger" ? (
-            <div className="space-y-4">
-              <div className="rounded-lg border border-destructive p-4">
-                <h3 className="text-lg font-semibold text-destructive">
-                  Delete Account
-                </h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Once you delete your account, there is no going back. Please
-                  be certain.
-                </p>
-                <Button
-                  variant="destructive"
-                  className="mt-4"
-                  onClick={handleDeleteAccount}
-                >
-                  Delete Account
-                </Button>
-              </div>
-            </div>
-          ) : activeTab === "help" ? (
+          {activeTab === "help" ? (
             <div className="space-y-4">
               <div className="rounded-lg border p-4">
                 <h3 className="text-lg font-semibold">Need Help?</h3>
