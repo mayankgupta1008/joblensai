@@ -27,6 +27,14 @@ const userSchema = new Schema(
       type: String,
       required: false,
     },
+    ratelimit: {
+      type: Number,
+      default: 2,
+    },
+    ratelimitReset: {
+      type: Number,
+      default: () => Date.now() + 24 * 60 * 60 * 1000,
+    },
   },
   {
     timestamps: true,

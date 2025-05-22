@@ -48,12 +48,42 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const ratelimit = user.ratelimit;
+    const ratelimitReset = user.ratelimitReset;
+
+    if (ratelimit <= 0) {
+      if (Date.now() > ratelimitReset) {
+        // 24 hours have passed, reset the rate limit
+        await User.updateOne(
+          { clerkId: userId },
+          {
+            $set: {
+              ratelimit: 2,
+              ratelimitReset: Date.now() + 24 * 60 * 60 * 1000,
+            },
+          }
+        );
+      } else {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Rate limit exceeded, try after 24 hours",
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     const response = await getSuggestion(
       modelName,
       jobDescription.toString(),
       user.resumeText
     );
-    return response; // This will be a NextResponse with the complete text
+
+    // Decrement rate limit after successful API call
+    await User.updateOne({ clerkId: userId }, { $inc: { ratelimit: -1 } });
+
+    return response;
   } catch (error) {
     console.log("Error in ai-response route", error);
     return NextResponse.json(

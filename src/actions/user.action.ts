@@ -17,6 +17,8 @@ export async function createUser(user: {
   fullName: string;
   resumeUrl: string;
   resumeText: string;
+  ratelimit: number;
+  ratelimitReset: number;
 }) {
   try {
     await connectToDB();

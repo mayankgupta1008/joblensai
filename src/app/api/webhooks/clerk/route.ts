@@ -68,6 +68,8 @@ export async function POST(request: NextRequest) {
       fullName: first_name + " " + last_name,
       resumeUrl: "",
       resumeText: "",
+      ratelimit: 2,
+      ratelimitReset: Date.now() + 24 * 60 * 60 * 1000,
     };
 
     console.log("Creating user:", user);
