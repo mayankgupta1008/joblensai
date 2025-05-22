@@ -15,7 +15,9 @@ import {
   CreditCard,
   HelpCircle,
   AlertTriangle,
+  MessageCircle,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface MobileSettingsProps {
   activeTab: string;
@@ -30,6 +32,7 @@ export function MobileSettings({
   mobileMenuOpen,
   setMobileMenuOpen,
 }: MobileSettingsProps) {
+  const router = useRouter();
   const tabs = [
     { id: "profile", label: "Profile", icon: <User className="h-4 w-4" /> },
     {
@@ -57,6 +60,14 @@ export function MobileSettings({
   const handleDeleteAccount = () => {
     // Add your account deletion logic here
     console.log("Delete account clicked");
+  };
+
+  const handleHelp = () => {
+    router.push("/help");
+  };
+
+  const handleContactUs = () => {
+    router.push("/contact");
   };
 
   return (
@@ -141,12 +152,20 @@ export function MobileSettings({
                   issues you may have.
                 </p>
                 <div className="mt-4 space-y-2">
-                  <Button variant="outline" className="w-full justify-start">
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={handleHelp}
+                  >
                     <HelpCircle className="mr-2 h-4 w-4" />
                     View Help Center
                   </Button>
-                  <Button variant="outline" className="w-full justify-start">
-                    <HelpCircle className="mr-2 h-4 w-4" />
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={handleContactUs}
+                  >
+                    <MessageCircle className="mr-2 h-4 w-4" />
                     Contact Support
                   </Button>
                 </div>

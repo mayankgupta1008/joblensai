@@ -9,8 +9,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, CreditCard, HelpCircle, AlertTriangle } from "lucide-react";
+import {
+  User,
+  CreditCard,
+  HelpCircle,
+  AlertTriangle,
+  MessageCircle,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 interface DesktopSettingsProps {
   activeTab: string;
@@ -21,6 +28,7 @@ export function DesktopSettings({
   activeTab,
   onTabChange,
 }: DesktopSettingsProps) {
+  const router = useRouter();
   const tabs = [
     { id: "profile", label: "Profile", icon: <User className="h-4 w-4" /> },
     {
@@ -43,6 +51,14 @@ export function DesktopSettings({
   const handleDeleteAccount = () => {
     // Add your account deletion logic here
     console.log("Delete account clicked");
+  };
+
+  const handleHelp = () => {
+    router.push("/help");
+  };
+
+  const handleContactUs = () => {
+    router.push("/contact");
   };
 
   return (
@@ -102,6 +118,7 @@ export function DesktopSettings({
                         <Button
                           variant="outline"
                           className="w-full justify-start"
+                          onClick={handleHelp}
                         >
                           <HelpCircle className="mr-2 h-4 w-4" />
                           View Help Center
@@ -109,8 +126,9 @@ export function DesktopSettings({
                         <Button
                           variant="outline"
                           className="w-full justify-start"
+                          onClick={handleContactUs}
                         >
-                          <HelpCircle className="mr-2 h-4 w-4" />
+                          <MessageCircle className="mr-2 h-4 w-4" />
                           Contact Support
                         </Button>
                       </div>
