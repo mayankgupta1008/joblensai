@@ -18,7 +18,16 @@ export async function getSuggestion(
       prompt: [
         {
           role: "system",
-          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions. Provide only the final recommendations in a clear, write the answers in bullet-point format only and in the final output dont send the your thinking process text`,
+          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions based on the job description provided. Format your response as follows:
+
+• Use proper bullet points (•) instead of asterisks
+• Each suggestion should be on a new line
+• Keep suggestions clear and concise
+• Use proper spacing between sections
+• Avoid using markdown formatting or special characters
+• Focus on actionable, specific recommendations
+• Maintain a professional tone
+• Do not include any meta-commentary or explanations`,
         },
         {
           role: "user",
@@ -26,8 +35,7 @@ export async function getSuggestion(
             {
               type: "text",
               text: `Job Description: ${jobDescription}
-              Resume: ${resumeText}
-              Analyze the job description and the resume and provide a bullet-point list of specific recommendations to improve this resume according to the job description. Explain the reason for each recommendation and mention simple and short examples.`,
+              Resume: ${resumeText}`,
             },
           ],
         },

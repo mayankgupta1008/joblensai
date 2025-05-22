@@ -145,7 +145,8 @@ function DashboardPage() {
             CV Optimization Dashboard
           </h1>
           <p className="text-muted-foreground text-center">
-            Follow these steps to optimize your CV for your target job
+            Follow these steps to optimize your CV for your target job. AI
+            response might differ due to the AI model selected!
           </p>
         </div>
       </section>
