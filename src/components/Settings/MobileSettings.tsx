@@ -9,7 +9,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, User, CreditCard, Shield } from "lucide-react";
+import {
+  ChevronDown,
+  User,
+  CreditCard,
+  HelpCircle,
+  AlertTriangle,
+} from "lucide-react";
 
 interface MobileSettingsProps {
   activeTab: string;
@@ -31,12 +37,26 @@ export function MobileSettings({
       label: "Billing",
       icon: <CreditCard className="h-4 w-4" />,
     },
-    { id: "security", label: "Security", icon: <Shield className="h-4 w-4" /> },
+    {
+      id: "help",
+      label: "Help & Support",
+      icon: <HelpCircle className="h-4 w-4" />,
+    },
+    {
+      id: "danger",
+      label: "Danger Zone",
+      icon: <AlertTriangle className="h-4 w-4" />,
+    },
   ];
 
   const getActiveTabLabel = () => {
     const activeTabObj = tabs.find((tab) => tab.id === activeTab);
     return activeTabObj ? activeTabObj.label : "Profile";
+  };
+
+  const handleDeleteAccount = () => {
+    // Add your account deletion logic here
+    console.log("Delete account clicked");
   };
 
   return (
@@ -83,16 +103,60 @@ export function MobileSettings({
 
       <Card className="w-full mt-4">
         <CardHeader>
-          <CardTitle>{getActiveTabLabel()} Settings</CardTitle>
+          <CardTitle>{getActiveTabLabel()}</CardTitle>
           <CardDescription>
-            Manage your {getActiveTabLabel().toLowerCase()} settings and
-            preferences.
+            {activeTab === "danger"
+              ? "Irreversible and destructive actions"
+              : activeTab === "help"
+              ? "Get help and contact support"
+              : `Manage your ${getActiveTabLabel().toLowerCase()} settings and preferences.`}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            {getActiveTabLabel()} settings content will be added here.
-          </p>
+          {activeTab === "danger" ? (
+            <div className="space-y-4">
+              <div className="rounded-lg border border-destructive p-4">
+                <h3 className="text-lg font-semibold text-destructive">
+                  Delete Account
+                </h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                  Once you delete your account, there is no going back. Please
+                  be certain.
+                </p>
+                <Button
+                  variant="destructive"
+                  className="mt-4"
+                  onClick={handleDeleteAccount}
+                >
+                  Delete Account
+                </Button>
+              </div>
+            </div>
+          ) : activeTab === "help" ? (
+            <div className="space-y-4">
+              <div className="rounded-lg border p-4">
+                <h3 className="text-lg font-semibold">Need Help?</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                  Our support team is here to help you with any questions or
+                  issues you may have.
+                </p>
+                <div className="mt-4 space-y-2">
+                  <Button variant="outline" className="w-full justify-start">
+                    <HelpCircle className="mr-2 h-4 w-4" />
+                    View Help Center
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    <HelpCircle className="mr-2 h-4 w-4" />
+                    Contact Support
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {getActiveTabLabel()} settings content will be added here.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

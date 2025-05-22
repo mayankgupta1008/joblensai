@@ -1,0 +1,107 @@
+"use client";
+
+import { useForm, ValidationError } from "@formspree/react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
+
+interface ContactFormProps {
+  className?: string;
+}
+
+export function ContactForm({ className }: ContactFormProps) {
+  const [state, handleSubmit] = useForm(
+    process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
+  );
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (state.succeeded) {
+      setIsLoading(false);
+      toast.success("Message sent successfully!");
+    }
+  }, [state.succeeded]);
+
+  return (
+    <form onSubmit={handleSubmit} className={className}>
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="name" className="block text-sm font-medium mb-1">
+              Name
+            </label>
+            <Input
+              id="name"
+              type="text"
+              name="name"
+              required
+              placeholder="John Doe"
+            />
+            <ValidationError prefix="Name" field="name" errors={state.errors} />
+          </div>
+
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium mb-1">
+              Email
+            </label>
+            <Input
+              id="email"
+              type="email"
+              name="email"
+              required
+              placeholder="john@example.com"
+            />
+            <ValidationError
+              prefix="Email"
+              field="email"
+              errors={state.errors}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="subject" className="block text-sm font-medium mb-1">
+            Subject
+          </label>
+          <Input
+            id="subject"
+            type="text"
+            name="subject"
+            required
+            placeholder="How can we help you?"
+          />
+          <ValidationError
+            prefix="Subject"
+            field="subject"
+            errors={state.errors}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="message" className="block text-sm font-medium mb-1">
+            Message
+          </label>
+          <Textarea
+            id="message"
+            name="message"
+            required
+            placeholder="Type your message here..."
+            className="min-h-[150px]"
+          />
+          <ValidationError
+            prefix="Message"
+            field="message"
+            errors={state.errors}
+          />
+        </div>
+
+        <Button type="submit" disabled={isLoading} className="w-full">
+          {isLoading ? "Sending..." : "Send Message"}
+        </Button>
+      </div>
+    </form>
+  );
+}

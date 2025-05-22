@@ -10,8 +10,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { FileText, Cpu, Shield, BookOpen } from "lucide-react";
+import { ContactForm } from "@/components/ContactForm";
 
 // Help Center data structure
 const helpCenterData = [
@@ -150,15 +150,18 @@ export default function HelpCenterPage() {
       </div>
 
       {/* Contact Support Section */}
-      <div className="mt-12 text-center">
-        <h2 className="text-xl font-semibold mb-4">Need More Help?</h2>
-        <p className="text-muted-foreground mb-6">
-          Can&apos;t find what you&apos;re looking for? Our support team is here
-          to help.
-        </p>
-        <Button asChild>
-          <a href="/contact">Contact Support</a>
-        </Button>
+      <div className="mt-12">
+        <div className="text-center mb-8">
+          <h2 className="text-xl font-semibold mb-4">Need More Help?</h2>
+          <p className="text-muted-foreground mb-6">
+            Can&apos;t find what you&apos;re looking for? Our support team is
+            here to help.
+          </p>
+        </div>
+
+        <div className="bg-card rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+          <ContactForm />
+        </div>
       </div>
 
       {/* No Results Message */}
