@@ -1,14 +1,4 @@
-"use client";
-
 import React from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Input } from "@/components/ui/input";
-import { useState } from "react";
 
 // FAQ data structure
 const faqData = [
@@ -60,65 +50,33 @@ const faqData = [
 ];
 
 export default function FAQPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-
-  // Filter FAQs based on search query
-  const filteredFaqs = faqData
-    .map((category) => ({
-      ...category,
-      questions: category.questions.filter(
-        (q) =>
-          q.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          q.answer.toLowerCase().includes(searchQuery.toLowerCase())
-      ),
-    }))
-    .filter((category) => category.questions.length > 0);
-
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <h1 className="text-3xl font-bold mb-8 text-center">
         Frequently Asked Questions
       </h1>
 
-      {/* Search Bar */}
-      <div className="mb-8">
-        <Input
-          type="text"
-          placeholder="Search FAQs..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="max-w-md mx-auto"
-        />
-      </div>
-
       {/* FAQ Categories and Questions */}
-      <div className="space-y-6">
-        {filteredFaqs.map((category, index) => (
+      <div className="space-y-8">
+        {faqData.map((category, index) => (
           <div key={index} className="space-y-4">
-            <h2 className="text-2xl font-semibold">{category.category}</h2>
-            <Accordion type="single" collapsible className="w-full">
+            <h2 className="text-2xl font-semibold mb-4">{category.category}</h2>
+            <div className="space-y-6">
               {category.questions.map((faq, faqIndex) => (
-                <AccordionItem
+                <div
                   key={faqIndex}
-                  value={`item-${index}-${faqIndex}`}
+                  className="rounded-lg p-6 shadow-sm bg-card"
                 >
-                  <AccordionTrigger className="text-left">
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">
                     {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent>{faq.answer}</AccordionContent>
-                </AccordionItem>
+                  </h3>
+                  <p className="text-base text-foreground">{faq.answer}</p>
+                </div>
               ))}
-            </Accordion>
+            </div>
           </div>
         ))}
       </div>
-
-      {/* No Results Message */}
-      {filteredFaqs.length === 0 && (
-        <div className="text-center text-gray-500 mt-8">
-          No FAQs found matching your search.
-        </div>
-      )}
     </div>
   );
 }

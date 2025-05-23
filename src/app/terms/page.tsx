@@ -1,12 +1,4 @@
-"use client";
-
 import React from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Shield, User, AlertCircle } from "lucide-react";
 
@@ -89,23 +81,18 @@ export default function TermsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Accordion type="single" collapsible className="w-full">
+              <div className="space-y-6">
                 {category.sections.map((section, sectionIndex) => (
-                  <AccordionItem
-                    key={sectionIndex}
-                    value={`item-${index}-${sectionIndex}`}
-                  >
-                    <AccordionTrigger className="text-left">
+                  <div key={sectionIndex} className="mb-4">
+                    <h3 className="text-lg font-semibold mb-2 text-foreground">
                       {section.title}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="whitespace-pre-line">
-                        {section.content}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
+                    </h3>
+                    <p className="text-base text-foreground whitespace-pre-line">
+                      {section.content}
+                    </p>
+                  </div>
                 ))}
-              </Accordion>
+              </div>
             </CardContent>
           </Card>
         ))}

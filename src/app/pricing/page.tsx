@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Subscription } from "@/components/Subscription";
 
@@ -23,12 +21,10 @@ function PricingPage() {
       price: "Coming Soon",
       description: "For professionals who need more",
       features: [
-        { text: "Unlimited requests" },
-        { text: "Advanced CV analysis" },
+        { text: "10 requests per day" },
+        { text: "Premium AI models" },
         { text: "Priority response time" },
         { text: "Email support" },
-        { text: "Custom templates" },
-        { text: "Export to multiple formats" },
       ],
       buttonText: "Notify Me",
       highlighted: false,

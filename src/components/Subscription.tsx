@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -82,16 +84,20 @@ export function Subscription({
                   </li>
                 ))}
               </ul>
-              <button
-                onClick={plan.name === "Free" ? handleGetStarted : plan.action}
-                className={`mt-8 w-full rounded-lg px-4 py-2 font-medium ${
-                  plan.highlighted
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                }`}
-              >
-                {plan.buttonText}
-              </button>
+              {!plan.comingSoon && (
+                <button
+                  onClick={
+                    plan.name === "Free" ? handleGetStarted : plan.action
+                  }
+                  className={`mt-8 w-full rounded-lg px-4 py-2 font-medium ${
+                    plan.highlighted
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                      : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  }`}
+                >
+                  {plan.buttonText}
+                </button>
+              )}
             </div>
           ))}
         </div>

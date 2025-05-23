@@ -79,7 +79,7 @@ function PrivacyPolicy() {
           <h2 className="text-2xl font-semibold mb-3">7. Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact
-            us at [Your Contact Email].
+            us at careerforgeai@gmail.com.
           </p>
         </section>
 
