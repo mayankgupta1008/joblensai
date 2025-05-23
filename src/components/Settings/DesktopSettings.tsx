@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { User, CreditCard, HelpCircle, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import ProfileSettingsCard from "@/components/Settings/ProfileSettingsCard";
 
 interface DesktopSettingsProps {
   activeTab: string;
@@ -58,7 +59,9 @@ export function DesktopSettings({
                 <CardTitle>{tab.label}</CardTitle>
               </CardHeader>
               <CardContent>
-                {tab.id === "help" ? (
+                {tab.id === "profile" ? (
+                  <ProfileSettingsCard />
+                ) : tab.id === "help" ? (
                   <div className="space-y-4">
                     <div className="rounded-lg border p-4">
                       <h3 className="text-lg font-semibold">Need Help?</h3>

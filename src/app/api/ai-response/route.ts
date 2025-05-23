@@ -4,6 +4,7 @@ import { scrapeLinkedInJob } from "@/lib/scrapeJobPost";
 import { connectToDB } from "@/lib/db";
 import User from "@/models/user.model";
 import { auth } from "@clerk/nextjs/server";
+import { getNextResetTime } from "@/lib/utils";
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,6 +37,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const ratelimit = user.ratelimit;
+    const ratelimitReset = user.ratelimitReset;
+
+    // Check if rate limit needs to be reset
+    if (Date.now() > ratelimitReset) {
+      // Reset the rate limit
+      await User.updateOne(
+        { clerkId: userId },
+        {
+          $set: {
+            ratelimit: 2,
+            ratelimitReset: getNextResetTime(),
+          },
+        }
+      );
+    } else if (ratelimit <= 0) {
+      // If rate limit is 0 or negative, return error
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Rate limit exceeded, try after 24 hours",
+        },
+        { status: 400 }
+      );
+    }
+
     // Get job description and validate resume
     const jobDescription = await scrapeLinkedInJob(jobUrl);
     if (!jobDescription || !user.resumeText) {
@@ -48,40 +75,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const ratelimit = user.ratelimit;
-    const ratelimitReset = user.ratelimitReset;
+    // Decrement rate limit BEFORE making the API call
+    await User.updateOne({ clerkId: userId }, { $inc: { ratelimit: -1 } });
 
-    if (ratelimit <= 0) {
-      if (Date.now() > ratelimitReset) {
-        // 24 hours have passed, reset the rate limit
-        await User.updateOne(
-          { clerkId: userId },
-          {
-            $set: {
-              ratelimit: 2,
-              ratelimitReset: Date.now() + 24 * 60 * 60 * 1000,
-            },
-          }
-        );
-      } else {
-        return NextResponse.json(
-          {
-            success: false,
-            message: "Rate limit exceeded, try after 24 hours",
-          },
-          { status: 400 }
-        );
-      }
-    }
-
+    // Make the API call
     const response = await getSuggestion(
       modelName,
       jobDescription.toString(),
       user.resumeText
     );
-
-    // Decrement rate limit after successful API call
-    await User.updateOne({ clerkId: userId }, { $inc: { ratelimit: -1 } });
 
     return response;
   } catch (error) {

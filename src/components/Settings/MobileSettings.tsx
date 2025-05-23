@@ -17,6 +17,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import ProfileSettingsCard from "@/components/Settings/ProfileSettingsCard";
 
 interface MobileSettingsProps {
   activeTab: string;
@@ -101,7 +102,7 @@ export function MobileSettings({
         )}
       </div>
 
-      <Card className="w-full mt-4">
+      <Card className="mt-4">
         <CardHeader>
           <CardTitle>{getActiveTabLabel()}</CardTitle>
           <CardDescription>
@@ -113,7 +114,9 @@ export function MobileSettings({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {activeTab === "help" ? (
+          {activeTab === "profile" ? (
+            <ProfileSettingsCard />
+          ) : activeTab === "help" ? (
             <div className="space-y-4">
               <div className="rounded-lg border p-4">
                 <h3 className="text-lg font-semibold">Need Help?</h3>
