@@ -1,6 +1,13 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Shield, User, AlertCircle } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
+  description:
+    "Read our terms and conditions to understand your rights and responsibilities when using CareerForge AI.",
+};
 
 const termsData = [
   {

@@ -1,4 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Learn how CareerForge AI collects, uses, and protects your personal information. Your privacy is important to us.",
+};
 
 function PrivacyPolicy() {
   return (

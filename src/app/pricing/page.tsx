@@ -1,5 +1,12 @@
 import React from "react";
 import { Subscription } from "@/components/Subscription";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "Explore our pricing plans. Currently, we offer a free plan with 2 requests per day. Pro plan coming soon.",
+};
 
 function PricingPage() {
   const plans = [

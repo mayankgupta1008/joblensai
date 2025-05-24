@@ -15,6 +15,13 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "How to Use CareerForge AI",
+  description:
+    "Learn how to effectively use CareerForge AI to optimize your CV and enhance your job search. Follow our step-by-step guide to get the most out of our platform.",
+};
 
 export default function HowToUsePage() {
   return (

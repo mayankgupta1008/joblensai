@@ -6,6 +6,14 @@ import {
   CardContent,
 } from "@/components/ui/card";
 
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about our mission, values, and the story behind our platform. Discover how we empower job seekers to succeed in their career journeys.",
+};
+
 export default function AboutUsPage() {
   return (
     <div className="max-w-3xl mx-auto py-12 px-4">

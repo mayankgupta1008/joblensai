@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
@@ -10,24 +9,24 @@ import Footer from "@/components/Footer";
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { ourFileRouter } from "./api/uploadthing/core";
 import { extractRouterConfig } from "uploadthing/server";
+import { Inter } from "next/font/google";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const inter = Inter({
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "CareerForge AI",
+  title: {
+    default: "CareerForge AI",
+    template: "%s - CareerForge AI",
+  },
   description:
     "AI-powered career optimization platform that helps job seekers enhance their CVs and prepare for interviews. Get personalized suggestions to align your resume with job requirements, powered by advanced AI models. Perfect your job application with smart, data-driven insights.",
   icons: {
-    icon: "/icon.png",
+    icon: "favicon.ico",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -40,7 +39,9 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`
+          ${inter.className} bg-background text-foreground antialiased
+        `}
         >
           <NextSSRPlugin routerConfig={extractRouterConfig(ourFileRouter)} />
           <ThemeProvider

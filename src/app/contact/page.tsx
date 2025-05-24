@@ -1,6 +1,12 @@
-"use client";
-
 import { ContactForm } from "@/components/ContactForm";
+
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Have questions or feedback? Reach out to us through our contact form. We value your input and will respond as soon as possible.",
+};
 
 export default function ContactPage() {
   return (

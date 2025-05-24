@@ -1,4 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Frequently Asked Questions",
+  description:
+    "Find answers to common questions about CareerForge AI, including how to use the platform, account management, and more.",
+};
 
 // FAQ data structure
 const faqData = [

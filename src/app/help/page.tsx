@@ -1,17 +1,14 @@
-"use client";
-
 import React from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Input } from "@/components/ui/input";
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Cpu, Shield, BookOpen } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Help Center",
+  description:
+    "Find answers to common questions, guides on using our platform, and tips for optimizing your CV and job applications. Get the support you need to succeed in your job search.",
+};
 
 // Help Center data structure
 const helpCenterData = [
@@ -87,63 +84,37 @@ Step 7: Review and implement the suggestions`,
 ];
 
 export default function HelpCenterPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-
-  // Filter help sections based on search query
-  const filteredHelp = helpCenterData
-    .map((category) => ({
-      ...category,
-      sections: category.sections.filter(
-        (section) =>
-          section.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          section.content.toLowerCase().includes(searchQuery.toLowerCase())
-      ),
-    }))
-    .filter((category) => category.sections.length > 0);
-
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <h1 className="text-3xl font-bold mb-8 text-center">Help Center</h1>
 
-      {/* Search Bar */}
-      <div className="mb-8">
-        <Input
-          type="text"
-          placeholder="Search help articles..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="max-w-md mx-auto"
-        />
-      </div>
-
       {/* Help Categories */}
       <div className="space-y-8">
-        {filteredHelp.map((category, index) => (
-          <Card key={index} className="border-gray-300 dark:border-white/20">
+        {helpCenterData.map((category, categoryIndex) => (
+          <Card
+            key={categoryIndex}
+            className="border-gray-300 dark:border-white/20"
+          >
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 {category.icon}
                 {category.category}
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <Accordion type="single" collapsible className="w-full">
-                {category.sections.map((section, sectionIndex) => (
-                  <AccordionItem
-                    key={sectionIndex}
-                    value={`item-${index}-${sectionIndex}`}
-                  >
-                    <AccordionTrigger className="text-left">
-                      {section.title}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="whitespace-pre-line">
-                        {section.content}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+            <CardContent className="space-y-6">
+              {category.sections.map((section, sectionIndex) => (
+                <div
+                  key={sectionIndex}
+                  className="border-b border-gray-200 dark:border-gray-700 last:border-b-0 pb-6 last:pb-0"
+                >
+                  <h3 className="text-lg font-semibold mb-3 text-foreground">
+                    {section.title}
+                  </h3>
+                  <div className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                    {section.content}
+                  </div>
+                </div>
+              ))}
             </CardContent>
           </Card>
         ))}
@@ -163,13 +134,6 @@ export default function HelpCenterPage() {
           <ContactForm />
         </div>
       </div>
-
-      {/* No Results Message */}
-      {filteredHelp.length === 0 && (
-        <div className="text-center text-gray-500 mt-8">
-          No help articles found matching your search.
-        </div>
-      )}
     </div>
   );
 }
