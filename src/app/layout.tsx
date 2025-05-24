@@ -16,15 +16,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000"
+  ),
   title: {
     default: "CareerForge AI",
     template: "%s - CareerForge AI",
   },
   description:
     "AI-powered career optimization platform that helps job seekers enhance their CVs and prepare for interviews. Get personalized suggestions to align your resume with job requirements, powered by advanced AI models. Perfect your job application with smart, data-driven insights.",
-  icons: {
-    icon: "favicon.ico",
-  },
   twitter: {
     card: "summary_large_image",
   },
