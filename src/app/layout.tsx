@@ -10,6 +10,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { ourFileRouter } from "./api/uploadthing/core";
 import { extractRouterConfig } from "uploadthing/server";
 import { Inter } from "next/font/google";
+import FeedbackButton from "@/components/FeedbackButton";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({
             <main className="container py-6 mx-auto max-w-7xl">{children}</main>
             <Toaster />
             <Footer />
+            <FeedbackButton />
           </ThemeProvider>
 
           {process.env.NODE_ENV === "production" && (
