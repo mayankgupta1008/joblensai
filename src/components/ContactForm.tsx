@@ -63,19 +63,22 @@ export function ContactForm({ className }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="subject" className="block text-sm font-medium mb-1">
+          <label
+            htmlFor="inquiry_subject"
+            className="block text-sm font-medium mb-1"
+          >
             Subject
           </label>
           <Input
-            id="subject"
+            id="inquiry_subject"
             type="text"
-            name="subject"
+            name="inquiry_subject"
             required
             placeholder="How can we help you?"
           />
           <ValidationError
             prefix="Subject"
-            field="subject"
+            field="inquiry_subject"
             errors={state.errors}
           />
         </div>
@@ -97,6 +100,14 @@ export function ContactForm({ className }: ContactFormProps) {
             errors={state.errors}
           />
         </div>
+
+        {/* Hidden fields to identify this as contact form */}
+        <input
+          type="hidden"
+          name="_subject"
+          value="New Contact Message from CareerForge AI"
+        />
+        <input type="hidden" name="form_type" value="contact" />
 
         <Button type="submit" disabled={isLoading} className="w-full">
           {isLoading ? "Sending..." : "Send Message"}
