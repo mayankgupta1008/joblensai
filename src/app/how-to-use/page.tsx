@@ -18,9 +18,9 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How to Use CareerForge AI",
+  title: "How to Use JobLens AI",
   description:
-    "Learn how to effectively use CareerForge AI to optimize your CV and enhance your job search. Follow our step-by-step guide to get the most out of our platform.",
+    "Learn how to effectively use JobLens AI to optimize your CV and enhance your job search. Follow our step-by-step guide to get the most out of our platform.",
 };
 
 export default function HowToUsePage() {
@@ -28,7 +28,7 @@ export default function HowToUsePage() {
     <div className="max-w-4xl mx-auto py-12 px-4">
       {/* Hero Section */}
       <section className="mb-12 text-center">
-        <h1 className="text-4xl font-bold mb-4">How to Use CareerForge AI</h1>
+        <h1 className="text-4xl font-bold mb-4">How to Use JobLens AI</h1>
         <p className="text-lg text-muted-foreground">
           Follow these simple steps to optimize your CV and boost your job
           search success

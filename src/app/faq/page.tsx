@@ -4,7 +4,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Find answers to common questions about CareerForge AI, including how to use the platform, account management, and more.",
+    "Find answers to common questions about JobLens AI, including how to use the platform, account management, and more.",
 };
 
 // FAQ data structure
@@ -13,9 +13,9 @@ const faqData = [
     category: "General Questions",
     questions: [
       {
-        question: "What is CareerForge AI?",
+        question: "What is JobLens AI?",
         answer:
-          "CareerForge AI is an AI-powered tool that helps you optimize and enhance your resume/CV for better job applications. It provides suggestions for improvements and helps you tailor your CV for specific job positions.",
+          "JobLens AI is an AI-powered tool that helps you optimize and enhance your resume/CV for better job applications. It provides suggestions for improvements and helps you tailor your CV for specific job positions.",
       },
       {
         question: "Is my data secure?",

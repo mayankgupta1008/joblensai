@@ -4,7 +4,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how CareerForge AI collects, uses, and protects your personal information. Your privacy is important to us.",
+    "Learn how JobLens AI collects, uses, and protects your personal information. Your privacy is important to us.",
 };
 
 function PrivacyPolicy() {
@@ -16,7 +16,7 @@ function PrivacyPolicy() {
         <section>
           <h2 className="text-2xl font-semibold mb-3">1. Introduction</h2>
           <p>
-            This Privacy Policy describes how CareerForge AI (&quot;we,&quot;
+            This Privacy Policy describes how JobLens AI (&quot;we,&quot;
             &quot;us,&quot; or &quot;our&quot;) collects, uses, and shares your
             personal information when you use our services.
           </p>
@@ -86,7 +86,7 @@ function PrivacyPolicy() {
           <h2 className="text-2xl font-semibold mb-3">7. Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact
-            us at careerforgeai@gmail.com.
+            us at joblensai@gmail.com.
           </p>
         </section>
 

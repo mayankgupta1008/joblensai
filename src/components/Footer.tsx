@@ -29,7 +29,7 @@ function Footer() {
           />
           <div className="text-center md:text-left max-w-xl">
             <p className="text-lg md:text-xl italic mb-2 text-muted-foreground">
-              “Building CareerForge AI was about empowering job seekers to make
+              “Building JobLens AI was about empowering job seekers to make
               data-driven decisions. Our mission is to simplify job search for
               everyone, with tools that are as intuitive as they are powerful.”
             </p>
@@ -37,7 +37,7 @@ function Footer() {
               Mayank Gupta
             </span>
             <span className="block text-sm text-muted-foreground">
-              Founder & Product Architect, CareerForge AI
+              Founder & Product Architect, JobLens AI
             </span>
             <Link
               href="https://www.linkedin.com/in/mayankgupta10082000/"
@@ -289,7 +289,7 @@ function Footer() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} CareerForge AI. All rights reserved.
+            © {new Date().getFullYear()} JobLens AI. All rights reserved.
           </p>
         </div>
       </div>

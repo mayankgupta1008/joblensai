@@ -18,8 +18,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "CareerForge AI",
-    template: "%s - CareerForge AI",
+    default: "JobLens AI",
+    template: "%s - JobLens AI",
   },
   description:
     "AI-powered career optimization platform that helps job seekers enhance their CVs and prepare for interviews. Get personalized suggestions to align your resume with job requirements, powered by advanced AI models. Perfect your job application with smart, data-driven insights.",

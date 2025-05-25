@@ -149,7 +149,7 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
             <input
               type="hidden"
               name="_subject"
-              value="New Feedback for CareerForge AI"
+              value="New Feedback for JobLens AI"
             />
             <input type="hidden" name="form_type" value="feedback" />
 

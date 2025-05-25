@@ -105,7 +105,7 @@ export function ContactForm({ className }: ContactFormProps) {
         <input
           type="hidden"
           name="_subject"
-          value="New Contact Message from CareerForge AI"
+          value="New Contact Message from JobLens AI"
         />
         <input type="hidden" name="form_type" value="contact" />
 

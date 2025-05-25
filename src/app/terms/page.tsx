@@ -6,7 +6,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Read our terms and conditions to understand your rights and responsibilities when using CareerForge AI.",
+    "Read our terms and conditions to understand your rights and responsibilities when using JobLens AI.",
 };
 
 const termsData = [
@@ -16,7 +16,7 @@ const termsData = [
     sections: [
       {
         title: "Agreement to Terms",
-        content: `By accessing and using CareerForge AI ("the Service"), you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the Service.`,
+        content: `By accessing and using JobLens AI ("the Service"), you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access the Service.`,
       },
       {
         title: "Changes to Terms",
@@ -30,7 +30,7 @@ const termsData = [
     sections: [
       {
         title: "Account Registration",
-        content: `You must provide accurate and complete information when creating an account. You are responsible for maintaining the security of your account and password. CareerForge AI cannot and will not be liable for any loss or damage from your failure to comply with this security obligation.`,
+        content: `You must provide accurate and complete information when creating an account. You are responsible for maintaining the security of your account and password. JobLens AI cannot and will not be liable for any loss or damage from your failure to comply with this security obligation.`,
       },
       {
         title: "Acceptable Use",

@@ -49,8 +49,8 @@ function DesktopNavbar() {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
-            <Image src={logo} alt="CareerForge AI" width={32} height={32} />
-            <span className="font-bold sm:inline-block">CareerForge AI</span>
+            <Image src={logo} alt="JobLens AI" width={32} height={32} />
+            <span className="font-bold sm:inline-block">JobLens AI</span>
           </Link>
         </div>
 
