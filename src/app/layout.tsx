@@ -10,7 +10,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { ourFileRouter } from "./api/uploadthing/core";
 import { extractRouterConfig } from "uploadthing/server";
 import { Inter } from "next/font/google";
-import FeedbackButton from "@/components/FeedbackButton";
+import { FeedbackButton } from "@/components/FeedbackButton";
 
 const inter = Inter({
   subsets: ["latin"],
