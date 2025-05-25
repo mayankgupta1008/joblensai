@@ -3,6 +3,9 @@ import { auth } from "@clerk/nextjs/server";
 import { connectToDB } from "@/lib/db";
 import User from "@/models/user.model";
 
+// Force dynamic rendering for this route
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     await connectToDB();

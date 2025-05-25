@@ -4,6 +4,9 @@ import { headers } from "next/headers";
 import { Webhook } from "svix";
 import { createUser, deleteUser } from "@/actions/user.action";
 
+// Force dynamic rendering for this route
+export const dynamic = "force-dynamic";
+
 export async function POST(request: NextRequest) {
   const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
 
