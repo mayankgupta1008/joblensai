@@ -6,6 +6,8 @@ import User from "@/models/user.model";
 import { auth } from "@clerk/nextjs/server";
 import { getNextResetTime } from "@/lib/utils";
 
+// added comments
+
 // Force dynamic rendering for this route
 export const dynamic = "force-dynamic";
 
