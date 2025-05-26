@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "Learn how to effectively use JobLens AI to optimize your CV and enhance your job search. Follow our step-by-step guide to get the most out of our platform.",
 };
 
-export default function HowToUsePage() {
+export default function Usage() {
   return (
     <div className="max-w-4xl mx-auto py-12 px-4">
       {/* Hero Section */}

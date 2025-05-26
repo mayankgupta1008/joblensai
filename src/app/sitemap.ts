@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
     },
     {
-      url: `${baseUrl}/how-to-use`,
+      url: `${baseUrl}/usage`,
       lastModified: new Date(),
       priority: 0.8,
       changeFrequency: "weekly",

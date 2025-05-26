@@ -29,9 +29,10 @@ function Footer() {
           />
           <div className="text-center md:text-left max-w-xl">
             <p className="text-lg md:text-xl italic mb-2 text-muted-foreground">
-              “Building JobLens AI was about empowering job seekers to make
-              data-driven decisions. Our mission is to simplify job search for
-              everyone, with tools that are as intuitive as they are powerful.”
+              &ldquo;Building JobLens AI was about empowering job seekers to
+              make data-driven decisions. Our mission is to simplify job search
+              for everyone, with tools that are as intuitive as they are
+              powerful.&rdquo;
             </p>
             <span className="block font-semibold text-primary">
               Mayank Gupta
@@ -123,10 +124,10 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/feedback"
+                    href="/help"
                     className="text-sm text-muted-foreground hover:text-primary block py-2"
                   >
-                    Feedback
+                    Help Center
                   </Link>
                 </li>
                 <li>
@@ -224,7 +225,7 @@ function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/how-to-use"
+                  href="/usage"
                   className="text-sm text-muted-foreground hover:text-primary"
                 >
                   How to use?
