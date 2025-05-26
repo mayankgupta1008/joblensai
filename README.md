@@ -1,22 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerForge AI - AI-Powered CV Optimization Platform
 
-## Getting Started
+CareerForge AI is a modern web application that helps job seekers optimize their CVs using advanced AI technology. The platform analyzes resumes against specific job requirements and provides personalized suggestions to improve chances of landing interviews.
 
-First, run the development server:
+## 🌟 Features
+
+- **AI-Powered CV Analysis**: Get personalized optimization tips using advanced AI models
+- **Job Posting Integration**: Analyze CV against specific job requirements from LinkedIn
+- **User Dashboard**: Track and manage your CV optimization history
+- **Multiple AI Models**: Choose from various AI models for different optimization strategies
+- **Secure Authentication**: Built-in user authentication and profile management
+- **Responsive Design**: Modern UI that works seamlessly across all devices
+
+## 🚀 Tech Stack
+
+- **Frontend**: Next.js 14, React 18, TypeScript
+- **Styling**: Tailwind CSS, Radix UI Components
+- **Authentication**: Clerk
+- **Database**: MongoDB with Mongoose
+- **AI Integration**: OpenRouter AI SDK
+- **File Handling**: UploadThing
+- **Form Handling**: React Hook Form
+- **PDF Processing**: PDF2JSON, Puppeteer
+- **UI Components**: Custom components with Radix UI primitives
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- MongoDB instance
+- Clerk account for authentication
+- OpenRouter API key
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/yourusername/careerforge-ai.git
+cd careerforge-ai
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up environment variables:
+   Create a `.env.local` file with the following variables:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+MONGODB_URI=your_mongodb_uri
+OPENROUTER_API_KEY=your_openrouter_api_key
+UPLOADTHING_SECRET=your_uploadthing_secret
+UPLOADTHING_APP_ID=your_uploadthing_app_id
+```
+
+4. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
