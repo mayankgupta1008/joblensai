@@ -12,7 +12,7 @@ export async function connectToDB() {
       return;
     }
     await mongoose.connect(MONGODB_URI, {
-      dbName: "careerforge-ai",
+      dbName: "joblensai",
       bufferCommands: false,
       timeoutMS: 30000,
     });
