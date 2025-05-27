@@ -22,7 +22,7 @@ interface FeedbackButtonProps {
 }
 
 export function FeedbackButton({ className }: FeedbackButtonProps) {
-  const [state, handleSubmit] = useForm(
+  const [state, handleSubmit, resetForm] = useForm(
     process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
   );
   const [isOpen, setIsOpen] = useState(false);
@@ -38,12 +38,14 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
       if (formRef.current) {
         formRef.current.reset();
       }
+      // Explicitly reset the Formspree hook's state
+      resetForm();
     }
     if (state.errors && Object.keys(state.errors).length > 0) {
       setIsLoading(false);
       toast.error("Failed to send feedback. Please try again.");
     }
-  }, [state.succeeded, state.errors]);
+  }, [state.succeeded, state.errors, state, resetForm]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
