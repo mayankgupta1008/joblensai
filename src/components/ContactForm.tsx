@@ -4,7 +4,7 @@ import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 import { Loader2 } from "lucide-react";
 
@@ -17,13 +17,33 @@ export function ContactForm({ className }: ContactFormProps) {
     process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
   );
 
+  // Track previous state to prevent duplicate toasts
+  const prevStateRef = useRef({ succeeded: false, submitting: false });
+
   useEffect(() => {
-    if (state.succeeded) {
+    const prevState = prevStateRef.current;
+
+    // Only show success toast when succeeded changes from false to true
+    if (state.succeeded && !prevState.succeeded) {
       toast.success("Message sent successfully!");
     }
-    if (!state.submitting && !state.succeeded && state.errors != null) {
+
+    // Only show error toast when submission fails (was submitting, now not submitting, and has errors)
+    if (
+      prevState.submitting &&
+      !state.submitting &&
+      !state.succeeded &&
+      state.errors &&
+      Object.keys(state.errors).length > 0
+    ) {
       toast.error("Failed to send message. Please try again.");
     }
+
+    // Update previous state
+    prevStateRef.current = {
+      succeeded: state.succeeded,
+      submitting: state.submitting,
+    };
   }, [state.succeeded, state.submitting, state.errors]);
 
   return (
