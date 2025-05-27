@@ -45,11 +45,24 @@ export async function createUser(user: {
 export async function deleteUser(clerkId: string) {
   try {
     await connectToDB();
+    const utapi = new UTApi(); // Create a new UTApi instance
     const deletedUser = await User.findOneAndDelete({ clerkId });
+
+    if (deletedUser?.resumeFileKey) {
+      try {
+        const fileKey = String(deletedUser.resumeFileKey);
+
+        await utapi.deleteFiles([fileKey]);
+      } catch (error) {
+        console.log("Error deleting resume", error);
+      }
+    }
+
     console.log("Reached here");
     return NextResponse.json(
       {
         success: true,
+        message: "User deleted successfully",
         user: deletedUser,
       },
       { status: 200 }
