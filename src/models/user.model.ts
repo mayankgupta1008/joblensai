@@ -27,6 +27,10 @@ const userSchema = new Schema(
       type: String,
       required: false,
     },
+    resumeTextLength: {
+      type: Number,
+      required: false,
+    },
     ratelimit: {
       type: Number,
       default: 2,

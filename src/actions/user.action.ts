@@ -17,6 +17,7 @@ export async function createUser(user: {
   fullName: string;
   resumeUrl: string;
   resumeText: string;
+  resumeTextLength: number;
   ratelimit: number;
   ratelimitReset: number;
 }) {
@@ -189,9 +190,13 @@ export async function updateUserResumeText(
 ) {
   try {
     await connectToDB();
+    const resumeTextLength = resumeText.length;
     const updatedUser = await User.findOneAndUpdate(
       { clerkId },
-      { resumeText },
+      {
+        resumeText,
+        resumeTextLength,
+      },
       { new: true }
     );
 

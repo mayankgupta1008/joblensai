@@ -9,6 +9,11 @@ import { getNextResetTime } from "@/lib/utils";
 // Force dynamic rendering for this route
 export const dynamic = "force-dynamic";
 
+interface OpenRouterModel {
+  id: string;
+  context_length: number;
+}
+
 export async function POST(request: NextRequest) {
   try {
     await connectToDB();
@@ -36,6 +41,31 @@ export async function POST(request: NextRequest) {
     if (!modelName || !jobUrl) {
       return NextResponse.json(
         { success: false, message: "Model name and job URL are required" },
+        { status: 400 }
+      );
+    }
+
+    // Get the model's context length from OpenRouter
+    const modelResponse = await fetch("https://openrouter.ai/api/v1/models");
+    const modelData = await modelResponse.json();
+    const selectedModel = modelData.data.find(
+      (model: OpenRouterModel) => model.id === modelName
+    );
+
+    if (!selectedModel) {
+      return NextResponse.json(
+        { success: false, message: "Invalid model selected" },
+        { status: 400 }
+      );
+    }
+
+    // Check if resume text length exceeds model's context length
+    if (user.resumeTextLength > selectedModel.context_length) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: `Resume text length (${user.resumeTextLength}) exceeds model's context length (${selectedModel.context_length})`,
+        },
         { status: 400 }
       );
     }

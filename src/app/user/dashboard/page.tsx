@@ -37,6 +37,7 @@ import ReactMarkdown from "react-markdown";
 
 interface Model {
   id: string;
+  context_length: number;
 }
 
 function DashboardPage() {
@@ -82,6 +83,26 @@ function DashboardPage() {
     }
     if (!jobUrl) {
       toast.error("Please enter a job posting URL");
+      return;
+    }
+
+    // Get the selected model's context length
+    const selectedModelData = models.find(
+      (model) => model.id === selectedModel
+    );
+    if (!selectedModelData) {
+      toast.error("Invalid model selected");
+      return;
+    }
+
+    // Get user's resume text length
+    const lengthResponse = await fetch("/api/resume-length");
+    const lengthData = await lengthResponse.json();
+
+    if (lengthData.resumeTextLength > selectedModelData.context_length) {
+      toast.error(
+        `Your resume is too long for the selected model. Maximum length: ${selectedModelData.context_length} characters`
+      );
       return;
     }
 

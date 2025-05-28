@@ -17,8 +17,13 @@ export async function getSuggestion(
       mode: { type: "regular" },
       prompt: [
         {
-          role: "system",
-          content: `You are a helpful assistant that provides direct and concise resume improvement suggestions based on the job description provided. Format your response as follows:
+          role: "user",
+          content: [
+            {
+              type: "text",
+              text: `You are a helpful assistant that contextually and logically analyses parsed resume text and provides direct and concise resume improvement suggestions based on the job description provided.
+
+Please analyze the following resume against the job description and provide improvement suggestions. Format your response as follows:
 
 • Use proper bullet points (•) instead of asterisks
 • Each suggestion should be on a new line
@@ -27,20 +32,19 @@ export async function getSuggestion(
 • Avoid using markdown formatting or special characters
 • Focus on actionable, specific recommendations
 • Maintain a professional tone
-• Do not include any meta-commentary or explanations`,
-        },
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: `Job Description: ${jobDescription}
-              Resume: ${resumeText}`,
+• Do not include any meta-commentary or explanations
+
+Job Description:
+${jobDescription}
+
+Resume:
+${resumeText}
+
+Please provide your analysis and suggestions:`,
             },
           ],
         },
       ],
-
       temperature: 0.3,
     });
 
