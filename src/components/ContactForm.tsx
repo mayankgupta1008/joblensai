@@ -4,8 +4,9 @@ import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
+import { Loader2 } from "lucide-react";
 
 interface ContactFormProps {
   className?: string;
@@ -16,14 +17,34 @@ export function ContactForm({ className }: ContactFormProps) {
     process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
   );
 
-  const [isLoading, setIsLoading] = useState(false);
+  // Track previous state to prevent duplicate toasts
+  const prevStateRef = useRef({ succeeded: false, submitting: false });
 
   useEffect(() => {
-    if (state.succeeded) {
-      setIsLoading(false);
+    const prevState = prevStateRef.current;
+
+    // Only show success toast when succeeded changes from false to true
+    if (state.succeeded && !prevState.succeeded) {
       toast.success("Message sent successfully!");
     }
-  }, [state.succeeded]);
+
+    // Only show error toast when submission fails (was submitting, now not submitting, and has errors)
+    if (
+      prevState.submitting &&
+      !state.submitting &&
+      !state.succeeded &&
+      state.errors &&
+      Object.keys(state.errors).length > 0
+    ) {
+      toast.error("Failed to send message. Please try again.");
+    }
+
+    // Update previous state
+    prevStateRef.current = {
+      succeeded: state.succeeded,
+      submitting: state.submitting,
+    };
+  }, [state.succeeded, state.submitting, state.errors]);
 
   return (
     <form onSubmit={handleSubmit} className={className}>
@@ -32,6 +53,7 @@ export function ContactForm({ className }: ContactFormProps) {
           <div>
             <label htmlFor="name" className="block text-sm font-medium mb-1">
               Name
+              <span className="text-red-500"> *</span>
             </label>
             <Input
               id="name"
@@ -46,6 +68,7 @@ export function ContactForm({ className }: ContactFormProps) {
           <div>
             <label htmlFor="email" className="block text-sm font-medium mb-1">
               Email
+              <span className="text-red-500"> *</span>
             </label>
             <Input
               id="email"
@@ -68,6 +91,7 @@ export function ContactForm({ className }: ContactFormProps) {
             className="block text-sm font-medium mb-1"
           >
             Subject
+            <span className="text-red-500"> *</span>
           </label>
           <Input
             id="inquiry_subject"
@@ -86,6 +110,7 @@ export function ContactForm({ className }: ContactFormProps) {
         <div>
           <label htmlFor="message" className="block text-sm font-medium mb-1">
             Message
+            <span className="text-red-500"> *</span>
           </label>
           <Textarea
             id="message"
@@ -109,8 +134,11 @@ export function ContactForm({ className }: ContactFormProps) {
         />
         <input type="hidden" name="form_type" value="contact" />
 
-        <Button type="submit" disabled={isLoading} className="w-full">
-          {isLoading ? "Sending..." : "Send Message"}
+        <Button type="submit" disabled={state.submitting} className="w-full">
+          {state.submitting && (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          )}
+          {state.submitting ? "Sending..." : "Send Message"}
         </Button>
       </div>
     </form>
