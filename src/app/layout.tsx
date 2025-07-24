@@ -57,10 +57,10 @@ export default function RootLayout({
 
           {process.env.NODE_ENV === "production" && (
             <Script
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1741502694516537"
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3587830653068014"
               strategy="afterInteractive"
               crossOrigin="anonymous"
-              async
             />
           )}
         </body>
