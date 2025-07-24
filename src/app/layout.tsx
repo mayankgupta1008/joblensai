@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
@@ -56,12 +55,11 @@ export default function RootLayout({
           </ThemeProvider>
 
           {process.env.NODE_ENV === "production" && (
-            <Script
+            <script
               async
               src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3587830653068014"
-              strategy="afterInteractive"
               crossOrigin="anonymous"
-            />
+            ></script>
           )}
         </body>
       </html>
