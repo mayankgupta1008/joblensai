@@ -1,6 +1,6 @@
-# CareerForge AI - AI-Powered CV Optimization Platform
+# JobLens AI - AI-Powered CV Optimization Platform
 
-CareerForge AI is a modern web application that helps job seekers optimize their CVs using advanced AI technology. The platform analyzes resumes against specific job requirements and provides personalized suggestions to improve chances of landing interviews.
+JobLens AI is a modern web application that helps job seekers optimize their CVs using advanced AI technology. The platform analyzes resumes against specific job requirements and provides personalized suggestions to improve chances of landing interviews.
 
 ## 🌟 Features
 
@@ -38,8 +38,8 @@ CareerForge AI is a modern web application that helps job seekers optimize their
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/careerforge-ai.git
-cd careerforge-ai
+git clone https://github.com/yourusername/joblensai.git
+cd joblensai
 ```
 
 2. Install dependencies:
