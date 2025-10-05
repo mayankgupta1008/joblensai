@@ -1,10 +1,8 @@
 "use client";
-
-import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { Loader2 } from "lucide-react";
 
@@ -12,39 +10,59 @@ interface ContactFormProps {
   className?: string;
 }
 
+interface FormData {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
 export function ContactForm({ className }: ContactFormProps) {
-  const [state, handleSubmit] = useForm(
-    process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
-  );
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Track previous state to prevent duplicate toasts
-  const prevStateRef = useRef({ succeeded: false, submitting: false });
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  useEffect(() => {
-    const prevState = prevStateRef.current;
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
 
-    // Only show success toast when succeeded changes from false to true
-    if (state.succeeded && !prevState.succeeded) {
-      toast.success("Message sent successfully!");
-    }
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    // Only show error toast when submission fails (was submitting, now not submitting, and has errors)
-    if (
-      prevState.submitting &&
-      !state.submitting &&
-      !state.succeeded &&
-      state.errors &&
-      Object.keys(state.errors).length > 0
-    ) {
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        toast.success("Message sent successfully!");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        toast.error(
+          data.message || "Failed to send message. Please try again."
+        );
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
       toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // Update previous state
-    prevStateRef.current = {
-      succeeded: state.succeeded,
-      submitting: state.submitting,
-    };
-  }, [state.succeeded, state.submitting, state.errors]);
+  };
 
   return (
     <form onSubmit={handleSubmit} className={className}>
@@ -59,10 +77,11 @@ export function ContactForm({ className }: ContactFormProps) {
               id="name"
               type="text"
               name="name"
+              value={formData.name}
+              onChange={handleChange}
               required
               placeholder="John Doe"
             />
-            <ValidationError prefix="Name" field="name" errors={state.errors} />
           </div>
 
           <div>
@@ -74,36 +93,27 @@ export function ContactForm({ className }: ContactFormProps) {
               id="email"
               type="email"
               name="email"
+              value={formData.email}
+              onChange={handleChange}
               required
               placeholder="john@example.com"
-            />
-            <ValidationError
-              prefix="Email"
-              field="email"
-              errors={state.errors}
             />
           </div>
         </div>
 
         <div>
-          <label
-            htmlFor="inquiry_subject"
-            className="block text-sm font-medium mb-1"
-          >
+          <label htmlFor="subject" className="block text-sm font-medium mb-1">
             Subject
             <span className="text-red-500"> *</span>
           </label>
           <Input
-            id="inquiry_subject"
+            id="subject"
             type="text"
-            name="inquiry_subject"
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
             required
             placeholder="How can we help you?"
-          />
-          <ValidationError
-            prefix="Subject"
-            field="inquiry_subject"
-            errors={state.errors}
           />
         </div>
 
@@ -115,30 +125,17 @@ export function ContactForm({ className }: ContactFormProps) {
           <Textarea
             id="message"
             name="message"
+            value={formData.message}
+            onChange={handleChange}
             required
             placeholder="Type your message here..."
             className="min-h-[150px]"
           />
-          <ValidationError
-            prefix="Message"
-            field="message"
-            errors={state.errors}
-          />
         </div>
 
-        {/* Hidden fields to identify this as contact form */}
-        <input
-          type="hidden"
-          name="_subject"
-          value="New Contact Message from JobLens AI"
-        />
-        <input type="hidden" name="form_type" value="contact" />
-
-        <Button type="submit" disabled={state.submitting} className="w-full">
-          {state.submitting && (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          )}
-          {state.submitting ? "Sending..." : "Send Message"}
+        <Button type="submit" disabled={isSubmitting} className="w-full">
+          {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {isSubmitting ? "Sending..." : "Send Message"}
         </Button>
       </div>
     </form>
