@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { useForm, ValidationError } from "@formspree/react";
+import { useState, useRef } from "react";
 import { MessageSquare, Send, Check, X } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -22,35 +21,59 @@ interface FeedbackButtonProps {
 }
 
 export function FeedbackButton({ className }: FeedbackButtonProps) {
-  const [state, handleSubmit, resetForm] = useForm(
-    process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID as string
-  );
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (state.succeeded) {
-      setIsLoading(false);
-      toast.success("Feedback sent successfully! Thank you for your input.");
-      setIsOpen(false);
-      // Reset form after successful submission
-      if (formRef.current) {
-        formRef.current.reset();
-      }
-      // Explicitly reset the Formspree hook's state
-      resetForm();
-    }
-    if (state.errors && Object.keys(state.errors).length > 0) {
-      setIsLoading(false);
-      toast.error("Failed to send feedback. Please try again.");
-    }
-  }, [state.succeeded, state.errors, state, resetForm]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    await handleSubmit(e);
+    setIsSuccess(false);
+
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email") as string;
+    const feedbackType = formData.get("feedbackType") as string;
+    const message = formData.get("message") as string;
+
+    try {
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          feedbackType,
+          message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setIsSuccess(true);
+        toast.success("Feedback sent successfully! Thank you for your input.");
+
+        // Reset form after successful submission
+        if (formRef.current) {
+          formRef.current.reset();
+        }
+
+        // Close dialog after a short delay
+        setTimeout(() => {
+          setIsOpen(false);
+          setIsSuccess(false);
+        }, 1500);
+      } else {
+        toast.error(data.message || "Failed to send feedback. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting feedback:", error);
+      toast.error("Failed to send feedback. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -99,11 +122,6 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
                 required
                 placeholder="your@email.com"
               />
-              <ValidationError
-                prefix="Email"
-                field="email"
-                errors={state.errors}
-              />
             </div>
 
             <div>
@@ -111,18 +129,14 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
                 htmlFor="feedback-type"
                 className="block text-sm font-medium mb-1"
               >
-                Feedback Type
+                Feedback Type <span className="text-destructive">*</span>
               </label>
               <Input
                 id="feedback-type"
                 type="text"
-                name="type"
+                name="feedbackType"
+                required
                 placeholder="Bug Report, Feature Request, General Feedback, etc."
-              />
-              <ValidationError
-                prefix="Type"
-                field="type"
-                errors={state.errors}
               />
             </div>
 
@@ -140,20 +154,7 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
                 placeholder="Tell us what you think, what could be improved, or report any issues you've encountered..."
                 className="min-h-[120px] resize-none"
               />
-              <ValidationError
-                prefix="Message"
-                field="message"
-                errors={state.errors}
-              />
             </div>
-
-            {/* Hidden field to identify this as feedback */}
-            <input
-              type="hidden"
-              name="_subject"
-              value="New Feedback for JobLens AI"
-            />
-            <input type="hidden" name="form_type" value="feedback" />
 
             <div className="flex flex-col sm:flex-row gap-2 pt-2">
               <Button
@@ -168,7 +169,7 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
               </Button>
               <Button
                 type="submit"
-                disabled={isLoading || state.submitting}
+                disabled={isLoading}
                 className="flex-1 order-1 sm:order-2"
               >
                 {isLoading ? (
@@ -176,7 +177,7 @@ export function FeedbackButton({ className }: FeedbackButtonProps) {
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
                     Sending...
                   </>
-                ) : state.succeeded ? (
+                ) : isSuccess ? (
                   <>
                     <Check className="h-4 w-4 mr-2" />
                     Sent!
