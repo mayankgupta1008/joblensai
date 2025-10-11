@@ -1,7 +1,7 @@
 // These actions will be triggered by clerk webhook to the database
 
 "use server";
-// test change
+
 import { connectToDB } from "@/lib/db";
 import User from "@/models/user.model";
 import { NextResponse } from "next/server";
