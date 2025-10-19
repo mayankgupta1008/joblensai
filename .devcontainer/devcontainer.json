@@ -11,7 +11,9 @@
 			"version": "22",
 			"nodeGypDependencies": true,
 			"nvmInstallPath": "/usr/local/share/nvm"
-		}
+		},
+		// Install Git LFS for large file storage
+		"ghcr.io/devcontainers/features/git-lfs:1": {}
 	},
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
