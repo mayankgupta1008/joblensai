@@ -2,6 +2,8 @@
 
 "use server";
 
+// added a comment
+
 import { connectToDB } from "@/lib/db";
 import User from "@/models/user.model";
 import { NextResponse } from "next/server";
