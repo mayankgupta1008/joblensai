@@ -1,72 +1,117 @@
-# syntax=docker/dockerfile:1
+# ==================================
+# Stage 1: Install Dependencies
+# ==================================
+FROM node:22-alpine AS dependencies
 
-# Comments are provided throughout this file to help you get started.
-# If you need more help, visit the Dockerfile reference guide at
-# https://docs.docker.com/go/dockerfile-reference/
+# Install libc6-compat for compatibility with native modules
+RUN apk add --no-cache libc6-compat
 
-# Want to help us make this template better? Share your feedback here: https://forms.gle/ybq9Krt8jtBL3iCk7
+WORKDIR /home/app
 
-ARG NODE_VERSION=22.19.0
+# Copy package files for dependency installation
+COPY package.json package-lock.json ./
 
-################################################################################
-# Use node image for base image for all stages.
-FROM node:${NODE_VERSION}-alpine as base
+# Use npm ci for reproducible, faster builds
+# --omit=dev excludes devDependencies (saves ~50MB)
+RUN npm ci --omit=dev
 
-# Set working directory for all build stages.
-WORKDIR /usr/src/app
+# ==================================
+# Stage 2: Build Application
+# ==================================
+FROM node:22-alpine AS builder
 
+# Install Chromium and dependencies for Puppeteer
+# Required for web scraping functionality
+RUN apk add --no-cache \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont
 
-################################################################################
-# Create a stage for installing production dependecies.
-FROM base as deps
+# Tell Puppeteer to use installed Chromium instead of downloading
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
-# Download dependencies as a separate step to take advantage of Docker's caching.
-# Leverage a cache mount to /root/.npm to speed up subsequent builds.
-# Leverage bind mounts to package.json and package-lock.json to avoid having to copy them
-# into this layer.
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=package-lock.json,target=package-lock.json \
-    --mount=type=cache,target=/root/.npm \
-    npm ci --omit=dev
+WORKDIR /home/app
 
-################################################################################
-# Create a stage for building the application.
-FROM deps as build
+# Copy installed dependencies from previous stage
+COPY --from=dependencies /home/app/node_modules ./node_modules
 
-# Download additional development dependencies before building, as some projects require
-# "devDependencies" to be installed to build. If you don't need this, remove this step.
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=package-lock.json,target=package-lock.json \
-    --mount=type=cache,target=/root/.npm \
-    npm ci
+# Copy package files (needed for build)
+COPY package.json package-lock.json ./
 
-# Copy the rest of the source files into the image.
+# Install ALL dependencies (including devDependencies) for build
+# TypeScript, ESLint, etc. are needed during build phase
+RUN npm ci
+
+# Copy source code (done last to leverage Docker layer caching)
+# Any code changes won't invalidate dependency installation layers
 COPY . .
-# Run the build script.
+
+# Disable Next.js telemetry
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Set NODE_ENV for build
+ARG NODE_ENV=production
+ENV NODE_ENV="${NODE_ENV}"
+
+# Build Next.js application
+# With output: 'standalone', this creates .next/standalone with only needed files
 RUN npm run build
 
-################################################################################
-# Create a new stage to run the application with minimal runtime dependencies
-# where the necessary files are copied from the build stage.
-FROM base as final
+# ==================================
+# Stage 3: Production Runtime
+# ==================================
+FROM node:22-alpine AS runner
 
-# Use production node environment by default.
-ENV NODE_ENV production
+# Install Chromium and dependencies for Puppeteer runtime
+RUN apk add --no-cache \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont \
+    dumb-init
 
-# Run the application as a non-root user.
-USER node
+# Configure Puppeteer
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 
-# Copy package.json so that package manager commands can be used.
-COPY package.json .
+WORKDIR /home/app
 
-# Copy the production dependencies from the deps stage and also
-# the built application from the build stage into the image.
-COPY --from=deps /usr/src/app/node_modules ./node_modules
-COPY --from=build /usr/src/app/.next ./.next
+# Disable telemetry in production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_ENV=production
+ENV PORT=3000
 
+# Create non-root user for security
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs
 
-# Expose the port that the application listens on.
+# Copy standalone output (minimal production bundle)
+COPY --from=builder --chown=nextjs:nodejs /home/app/.next/standalone ./
+
+# Copy static files
+COPY --from=builder --chown=nextjs:nodejs /home/app/.next/static ./.next/static
+
+# Copy public folder (images, fonts, etc.)
+COPY --from=builder --chown=nextjs:nodejs /home/app/public ./public
+
+# Switch to non-root user
+USER nextjs
+
+# Expose application port
 EXPOSE 3000
 
-# Run the application.
-CMD npm start
+# Add health check for container orchestration
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:3000/api/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})" || exit 1
+
+# Use dumb-init to handle signals properly
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
+
+# Start the application
+CMD ["node", "server.js"]
