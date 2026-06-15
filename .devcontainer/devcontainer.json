@@ -7,7 +7,7 @@
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
 		// Install Node.js 22 LTS with NVM
-		"ghcr.io/devcontainers/features/node:1": {
+		"ghcr.io/devcontainers/features/node:2": {
 			"version": "22",
 			"nodeGypDependencies": true,
 			"nvmInstallPath": "/usr/local/share/nvm"
